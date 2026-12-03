@@ -87,6 +87,7 @@ deng_router.put("/admin/exhibits/:id", deng_admin, deng_admin_exhibit_controller
 deng_router.delete("/admin/exhibits/:id", deng_admin, deng_admin_exhibit_controller.deng_remove);
 
 deng_router.get("/admin/comments", deng_admin, deng_admin_comment_controller.deng_list);
+deng_router.post("/admin/comments", deng_admin, deng_admin_comment_controller.deng_create);
 deng_router.put("/admin/comments/:id", deng_admin, deng_admin_comment_controller.deng_update);
 deng_router.delete("/admin/comments/:id", deng_admin, deng_admin_comment_controller.deng_remove);
 

@@ -79,6 +79,14 @@
 
 ---
 
+## 2026-12-03 17:10 后台评论新增接口（P9 补充 CRUD）
+
+| 接口路径 | HTTP 方法 | 请求参数（含示例） | 响应格式（含 JSON 示例） | 修改时间 |
+| --- | --- | --- | --- | --- |
+| `/api/admin/comments` | POST | JSON：`{ "userId": 2, "exhibitId": 1, "content": "后台新增评论接口自动化测试", "rating": 4, "status": 1 }`（status 0 待审 / 1 直接通过） | `{ "code": 0, "msg": "新增评论成功", "data": { "comment": { "deng_id": 22, "deng_user_id": 2, "deng_exhibit_id": 1, "deng_content": "……", "deng_rating": 4, "deng_status": 1, "deng_nickname": "书虫小林" } } }`；用户或展品不存在返回 `{ "code": 400, "msg": "评论用户不存在", "data": null }` | 2026-12-03 17:10 |
+
+---
+
 ## 2026-11-30 16:30 新增图书列表接口
 
 | 接口路径 | HTTP 方法 | 请求参数（含示例） | 响应格式（含 JSON 示例） | 修改时间 |

@@ -13,6 +13,8 @@
   const deng_list = document.getElementById("deng_list");
   const deng_pager = document.getElementById("deng_pager");
   const deng_state = { page: 1, pageSize: 8, total: 0, keyword: "", status: "" };
+  let deng_users = [];
+  let deng_exhibits = [];
 
   function deng_item_html(deng_item) {
     const deng_approved = Number(deng_item.deng_status) === 1;
@@ -32,6 +34,75 @@
       '<a class="deng_admin-btn" href="deng_exhibit_detail.html?id=' + deng_item.deng_exhibit_id + '">查看展品</a>' +
       "</div></article>"
     );
+  }
+
+  /* 新增评论所需的用户与展品选项 */
+  async function deng_load_options() {
+    const [deng_user_res, deng_exhibit_res] = await Promise.all([
+      deng_request("/admin/users?page=1&pageSize=50"),
+      deng_request("/exhibits?page=1&pageSize=50")
+    ]);
+    if (deng_user_res.code === 0 && deng_user_res.data) {
+      deng_users = deng_user_res.data.list;
+    }
+    if (deng_exhibit_res.code === 0 && deng_exhibit_res.data) {
+      deng_exhibits = deng_exhibit_res.data.list;
+    }
+  }
+
+  function deng_open_form() {
+    const deng_body =
+      '<div class="deng_admin-grid2">' +
+      '<div class="deng_field deng_field--full"><label class="deng_field__label">评论用户 *</label><select class="deng_input" id="f_user">' +
+      '<option value="">请选择用户</option>' +
+      deng_users.map(function (deng_item) {
+        return '<option value="' + deng_item.deng_id + '">' + deng_esc(deng_item.deng_nickname) + "（@" + deng_esc(deng_item.deng_username) + "）</option>";
+      }).join("") + "</select></div>" +
+      '<div class="deng_field deng_field--full"><label class="deng_field__label">评论展品 *</label><select class="deng_input" id="f_exhibit">' +
+      '<option value="">请选择展品</option>' +
+      deng_exhibits.map(function (deng_item) {
+        return '<option value="' + deng_item.deng_id + '">《' + deng_esc(deng_item.deng_title) + "》" + deng_esc(deng_item.deng_author) + "</option>";
+      }).join("") + "</select></div>" +
+      '<div class="deng_field"><label class="deng_field__label">评分</label><select class="deng_input" id="f_rating">' +
+      [5, 4, 3, 2, 1].map(function (deng_n) {
+        return '<option value="' + deng_n + '">' + deng_n + " 星</option>";
+      }).join("") + "</select></div>" +
+      '<div class="deng_field"><label class="deng_field__label">审核状态</label><select class="deng_input" id="f_status">' +
+      '<option value="0">待审核</option><option value="1">直接通过</option></select></div>' +
+      '<div class="deng_field deng_field--full"><label class="deng_field__label">评论内容 *（5-300 字）</label>' +
+      '<textarea class="deng_input deng_textarea" id="f_content" maxlength="300"></textarea></div></div>';
+
+    const deng_sheet = deng_admin_open_sheet("新增评论", deng_body);
+    deng_sheet.save.addEventListener("click", async function () {
+      const deng_payload = {
+        userId: Number(deng_admin_val("f_user")),
+        exhibitId: Number(deng_admin_val("f_exhibit")),
+        rating: Number(deng_admin_val("f_rating")),
+        status: Number(deng_admin_val("f_status")),
+        content: deng_admin_val("f_content")
+      };
+      if (!deng_payload.userId || !deng_payload.exhibitId) {
+        deng_sheet.showError("请选择评论用户与展品");
+        return;
+      }
+      if (deng_payload.content.length < 5) {
+        deng_sheet.showError("评论内容至少 5 个字符");
+        return;
+      }
+      deng_sheet.save.disabled = true;
+      const deng_res = await deng_request("/admin/comments", {
+        method: "POST",
+        body: JSON.stringify(deng_payload)
+      });
+      deng_sheet.save.disabled = false;
+      if (deng_res.code !== 0) {
+        deng_sheet.showError(deng_res.msg || "新增失败");
+        return;
+      }
+      deng_sheet.close();
+      deng_toast("评论已新增");
+      deng_load();
+    });
   }
 
   async function deng_load() {
@@ -117,5 +188,10 @@
     document.getElementById("deng_search").click();
   });
 
-  deng_load();
+  document.getElementById("deng_create").addEventListener("click", deng_open_form);
+
+  (async function () {
+    await deng_load_options();
+    deng_load();
+  })();
 })();

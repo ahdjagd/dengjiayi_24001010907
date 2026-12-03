@@ -94,6 +94,16 @@ async function deng_update_status(deng_id, deng_status) {
   return deng_find_by_id(deng_id);
 }
 
+/* 后台新增评论：可指定审核状态 */
+async function deng_admin_create(deng_data) {
+  const [deng_result] = await deng_pool.query(
+    "INSERT INTO deng_comment (deng_user_id, deng_exhibit_id, deng_content, deng_rating, deng_status, deng_created_at) " +
+    "VALUES (?, ?, ?, ?, ?, NOW())",
+    [deng_data.userId, deng_data.exhibitId, deng_data.content, deng_data.rating, deng_data.status]
+  );
+  return deng_find_by_id(deng_result.insertId);
+}
+
 module.exports = {
   deng_list_by_exhibit,
   deng_count_all,
@@ -101,5 +111,6 @@ module.exports = {
   deng_find_by_id,
   deng_remove,
   deng_admin_list,
-  deng_update_status
+  deng_update_status,
+  deng_admin_create
 };
