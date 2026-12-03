@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!--
+姓名：邓嘉毅 | 学号：24001010907 |
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f1e6">
+  <title>展览管理 · 书境管理后台</title>
+  <link rel="stylesheet" href="css/deng_base.css">
+  <link rel="stylesheet" href="css/deng_components.css">
+  <link rel="stylesheet" href="css/deng_page.css">
+  <link rel="stylesheet" href="css/deng_admin.css">
+</head>
+<body>
+  <div class="deng_app">
+    <header class="deng_admin-top">
+      <div class="deng_admin-top__brand"><span class="deng_admin-top__seal">书</span>书境管理后台</div>
+      <div class="deng_admin-top__actions">
+        <a href="index.html">前台</a>
+        <a href="deng_profile.html">我的</a>
+      </div>
+    </header>
+
+    <nav class="deng_admin-nav">
+      <a href="deng_admin.html">数据看板</a>
+      <a class="is_active" href="deng_admin_exhibition.html">展览管理</a>
+      <a href="deng_admin_exhibit.html">展品管理</a>
+      <a href="deng_admin_comment.html">评论审核</a>
+    </nav>
+
+    <main class="deng_admin-main" id="deng_admin_main">
+      <div class="deng_admin-head">
+        <div>
+          <h1 class="deng_admin-head__title">展览管理</h1>
+          <p class="deng_admin-head__desc">新增、编辑与删除展览，删除将级联清理展品</p>
+        </div>
+        <button class="deng_admin-btn deng_admin-btn--dark" id="deng_create" type="button">+ 新增展览</button>
+      </div>
+
+      <div class="deng_admin-filters">
+        <input class="deng_input" id="deng_keyword" type="search" placeholder="搜索展览名称、城市或场馆">
+        <select class="deng_input" id="deng_status">
+          <option value="">全部状态</option>
+          <option value="ongoing">正在展出</option>
+          <option value="upcoming">即将开展</option>
+          <option value="ended">已结束</option>
+        </select>
+        <button class="deng_admin-btn deng_admin-btn--red" id="deng_search" type="button">搜索</button>
+      </div>
+
+      <div class="deng_admin-list" id="deng_list"></div>
+      <div id="deng_pager"></div>
+    </main>
+  </div>
+
+  <script src="js/deng_api.js"></script>
+  <script src="js/deng_ui.js"></script>
+  <script src="js/deng_admin_common.js"></script>
+  <script src="js/deng_admin_exhibition.js"></script>
+</body>
+</html>

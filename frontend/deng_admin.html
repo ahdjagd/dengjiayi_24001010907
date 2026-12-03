@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!--
+姓名：邓嘉毅 | 学号：24001010907 |
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f1e6">
+  <title>数据看板 · 书境管理后台</title>
+  <link rel="stylesheet" href="css/deng_base.css">
+  <link rel="stylesheet" href="css/deng_components.css">
+  <link rel="stylesheet" href="css/deng_page.css">
+  <link rel="stylesheet" href="css/deng_admin.css">
+</head>
+<body>
+  <div class="deng_app">
+    <header class="deng_admin-top">
+      <div class="deng_admin-top__brand"><span class="deng_admin-top__seal">书</span>书境管理后台</div>
+      <div class="deng_admin-top__actions">
+        <a href="index.html">前台</a>
+        <a href="deng_profile.html">我的</a>
+      </div>
+    </header>
+
+    <nav class="deng_admin-nav">
+      <a class="is_active" href="deng_admin.html">数据看板</a>
+      <a href="deng_admin_exhibition.html">展览管理</a>
+      <a href="deng_admin_exhibit.html">展品管理</a>
+      <a href="deng_admin_comment.html">评论审核</a>
+    </nav>
+
+    <main class="deng_admin-main" id="deng_admin_main">
+      <div class="deng_admin-head">
+        <div>
+          <h1 class="deng_admin-head__title">数据看板</h1>
+          <p class="deng_admin-head__desc">书境平台的展览、展品与读者互动概览</p>
+        </div>
+      </div>
+      <div class="deng_overview" id="deng_overview"></div>
+      <section class="deng_chart-panel">
+        <div class="deng_chart-panel__head"><h2 class="deng_chart-panel__title">展览分类分布</h2><span class="deng_muted" style="font-size:10px;">单位：场</span></div>
+        <div class="deng_chart" id="deng_chart_pie"></div>
+      </section>
+      <section class="deng_chart-panel">
+        <div class="deng_chart-panel__head"><h2 class="deng_chart-panel__title">近 7 日浏览足迹</h2><span class="deng_muted" style="font-size:10px;">单位：次</span></div>
+        <div class="deng_chart" id="deng_chart_trend"></div>
+      </section>
+      <section class="deng_chart-panel">
+        <div class="deng_chart-panel__head"><h2 class="deng_chart-panel__title">展品分类数量</h2><span class="deng_muted" style="font-size:10px;">单位：本</span></div>
+        <div class="deng_chart" id="deng_chart_bar"></div>
+      </section>
+      <section class="deng_chart-panel">
+        <div class="deng_chart-panel__head"><h2 class="deng_chart-panel__title">展览浏览量 Top 5</h2></div>
+        <div class="deng_toplist" id="deng_toplist"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/lib/echarts.min.js"></script>
+  <script src="js/deng_api.js"></script>
+  <script src="js/deng_ui.js"></script>
+  <script src="js/deng_admin_common.js"></script>
+  <script src="js/deng_admin.js"></script>
+</body>
+</html>
