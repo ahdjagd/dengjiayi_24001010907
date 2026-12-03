@@ -85,6 +85,7 @@
 
 /* AI 横幅 */
 .deng_aibanner {
+  display: block;
   position: relative;
   margin: 22px 18px 6px;
   padding: 22px 20px;
