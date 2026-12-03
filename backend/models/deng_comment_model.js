@@ -33,4 +33,29 @@ async function deng_count_all() {
   return deng_rows[0].deng_total;
 }
 
-module.exports = { deng_list_by_exhibit, deng_count_all };
+/* 新增评论：默认待审核（status=0） */
+async function deng_create(deng_data) {
+  const [deng_result] = await deng_pool.query(
+    "INSERT INTO deng_comment (deng_user_id, deng_exhibit_id, deng_content, deng_rating, deng_status, deng_created_at) " +
+    "VALUES (?, ?, ?, ?, 0, NOW())",
+    [deng_data.userId, deng_data.exhibitId, deng_data.content, deng_data.rating]
+  );
+  return deng_result.insertId;
+}
+
+async function deng_find_by_id(deng_id) {
+  const [deng_rows] = await deng_pool.query(
+    "SELECT c.deng_id, c.deng_user_id, c.deng_exhibit_id, c.deng_content, c.deng_rating, c.deng_status, " +
+    "c.deng_created_at, u.deng_nickname, u.deng_avatar " +
+    "FROM deng_comment c JOIN deng_user u ON u.deng_id = c.deng_user_id WHERE c.deng_id = ? LIMIT 1",
+    [deng_id]
+  );
+  return deng_rows[0] || null;
+}
+
+async function deng_remove(deng_id) {
+  const [deng_result] = await deng_pool.query("DELETE FROM deng_comment WHERE deng_id = ?", [deng_id]);
+  return deng_result.affectedRows;
+}
+
+module.exports = { deng_list_by_exhibit, deng_count_all, deng_create, deng_find_by_id, deng_remove };

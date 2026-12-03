@@ -7,6 +7,7 @@
 const deng_exhibit_model = require("../models/deng_exhibit_model");
 const deng_exhibition_model = require("../models/deng_exhibition_model");
 const deng_comment_model = require("../models/deng_comment_model");
+const deng_favorite_model = require("../models/deng_favorite_model");
 const { deng_ok, deng_fail, deng_page, deng_page_data, deng_wrap } = require("../utils/deng_helper");
 
 /* GET /api/exhibits?category=&keyword=&exhibitionId=&featured=&page=&pageSize= */
@@ -39,10 +40,15 @@ const deng_detail = deng_wrap(async function (deng_req, deng_res) {
   }
   const deng_comments = await deng_comment_model.deng_list_by_exhibit(deng_id, 10, 0);
   const deng_related = await deng_exhibit_model.deng_related(deng_id, deng_exhibit.deng_category, 4);
+  let deng_favorited = false;
+  if (deng_req.deng_user) {
+    deng_favorited = await deng_favorite_model.deng_exists(deng_req.deng_user.id, deng_id);
+  }
   await deng_exhibit_model.deng_increase_view(deng_id);
 
   deng_ok(deng_res, "获取展品详情成功", {
     exhibit: deng_exhibit,
+    favorited: deng_favorited,
     commentSummary: {
       total: deng_comments.deng_total,
       avgRating: deng_comments.deng_avg_rating

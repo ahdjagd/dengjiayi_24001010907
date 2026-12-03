@@ -30,6 +30,33 @@
 
 ---
 
+## 2026-12-03 11:20 P3 收藏、足迹、评论与 AI 荐书接口
+
+以下接口均需在请求头携带 `Authorization: Bearer <token>`，未登录返回 HTTP 401。
+
+| 接口路径 | HTTP 方法 | 请求参数（含示例） | 响应格式（含 JSON 示例） | 修改时间 |
+| --- | --- | --- | --- | --- |
+| `/api/favorites` | GET | Query：`?page=1&pageSize=10` | `{ "code": 0, "msg": "获取收藏列表成功", "data": { "total": 2, "page": 1, "pageSize": 10, "hasMore": false, "list": [ { "deng_id": 21, "deng_exhibit_id": 20, "deng_title": "美的历程", "deng_author": "李泽厚", "deng_cover": "/images/exhibits/deng_exhibit_20.jpg", "deng_exhibition_title": "苏州古籍特展", "deng_created_at": "2026-12-03 09:05:00" } ] } }` | 2026-12-03 11:20 |
+| `/api/favorites` | POST | JSON：`{ "exhibitId": 5 }` | `{ "code": 0, "msg": "收藏成功", "data": { "exhibitId": 5, "favorited": true } }`；重复收藏返回 `{ "code": 0, "msg": "已收藏过该展品", "data": { "exhibitId": 5, "favorited": true } }`；展品不存在返回 `{ "code": 404, "msg": "展品不存在", "data": null }` | 2026-12-03 11:20 |
+| `/api/favorites/:exhibitId` | DELETE | 路径参数：`/api/favorites/5` | `{ "code": 0, "msg": "已取消收藏", "data": { "exhibitId": 5, "favorited": false } }`；未收藏返回 `{ "code": 404, "msg": "尚未收藏该展品", "data": null }` | 2026-12-03 11:20 |
+| `/api/history` | GET | Query：`?page=1&pageSize=10` | `{ "code": 0, "msg": "获取浏览足迹成功", "data": { "total": 3, "page": 1, "pageSize": 10, "hasMore": false, "list": [ { "deng_exhibit_id": 7, "deng_title": "艺术的故事", "deng_viewed_at": "2026-12-03 10:10:00" } ] } }` | 2026-12-03 11:20 |
+| `/api/history` | POST | JSON：`{ "exhibitId": 20 }`（同一展品重复浏览只更新时间） | `{ "code": 0, "msg": "已记录浏览足迹", "data": { "exhibitId": 20 } }` | 2026-12-03 11:20 |
+| `/api/history/:exhibitId` | DELETE | 路径参数：`/api/history/20` | `{ "code": 0, "msg": "已删除该条足迹", "data": { "exhibitId": 20 } }` | 2026-12-03 11:20 |
+| `/api/history` | DELETE | 无 | `{ "code": 0, "msg": "已清空浏览足迹", "data": { "removed": 3 } }` | 2026-12-03 11:20 |
+| `/api/exhibits/:id/comments` | POST | JSON：`{ "content": "P3 接口自动化测试评论内容", "rating": 4 }`（内容 5-300 字，评分 1-5） | `{ "code": 0, "msg": "评论已提交，审核通过后展示", "data": { "comment": { "deng_id": 21, "deng_content": "……", "deng_rating": 4, "deng_status": 0 } } }`；长度不合法返回 `{ "code": 400, "msg": "评论内容需为 5-300 个字符", "data": null }` | 2026-12-03 11:20 |
+| `/api/comments/:id` | DELETE | 路径参数：`/api/comments/21`（本人或管理员） | `{ "code": 0, "msg": "评论已删除", "data": { "id": 21 } }`；非本人返回 `{ "code": 403, "msg": "只能删除自己的评论", "data": null }` | 2026-12-03 11:20 |
+| `/api/ai/recommend` | POST | JSON：`{ "message": "我想读一些中国当代文学，有什么推荐？" }`（≤200 字；每用户 10 次/10 分钟；60 秒缓存） | `{ "code": 0, "msg": "获取荐书建议成功", "data": { "answer": "推荐您读余华的《活着》……", "model": "deepseek-ai/DeepSeek-V4-Flash", "cached": false } }`；超限：`{ "code": 429, "msg": "提问过于频繁，请 10 分钟后再试", "data": null }`；上游失败：`{ "code": 5002, "msg": "AI 服务暂时不可用，请稍后再试", "data": null }` | 2026-12-03 11:20 |
+
+---
+
+## 2026-12-03 11:20 展品详情接口补充收藏状态（P3 修改）
+
+| 接口路径 | HTTP 方法 | 请求参数（含示例） | 响应格式（含 JSON 示例） | 修改时间 |
+| --- | --- | --- | --- | --- |
+| `/api/exhibits/:id` | GET | 可选 Header：`Authorization: Bearer <token>`（登录后返回收藏状态） | 在 P2 响应基础上新增 `data.favorited`：`{ "code": 0, "msg": "获取展品详情成功", "data": { "exhibit": { "deng_id": 1 }, "favorited": true, "commentSummary": { "total": 2, "avgRating": 5 }, "comments": [], "related": [] } }` | 2026-12-03 11:20 |
+
+---
+
 ## 2026-11-30 16:30 新增图书列表接口
 
 | 接口路径 | HTTP 方法 | 请求参数（含示例） | 响应格式（含 JSON 示例） | 修改时间 |

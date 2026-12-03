@@ -9,8 +9,11 @@ const deng_auth_controller = require("../controllers/deng_auth_controller");
 const deng_home_controller = require("../controllers/deng_home_controller");
 const deng_exhibition_controller = require("../controllers/deng_exhibition_controller");
 const deng_exhibit_controller = require("../controllers/deng_exhibit_controller");
+const deng_user_controller = require("../controllers/deng_user_controller");
+const deng_comment_controller = require("../controllers/deng_comment_controller");
+const deng_ai_controller = require("../controllers/deng_ai_controller");
 const deng_db_controller = require("../controllers/deng_db_controller");
-const { deng_required } = require("../middleware/deng_auth");
+const { deng_optional, deng_required } = require("../middleware/deng_auth");
 
 const deng_router = express.Router();
 
@@ -41,8 +44,26 @@ deng_router.get("/exhibitions/:id", deng_exhibition_controller.deng_detail);
 
 /* 展品 */
 deng_router.get("/exhibits", deng_exhibit_controller.deng_list);
-deng_router.get("/exhibits/:id", deng_exhibit_controller.deng_detail);
+deng_router.get("/exhibits/:id", deng_optional, deng_exhibit_controller.deng_detail);
 deng_router.get("/exhibits/:id/comments", deng_exhibit_controller.deng_comments);
+deng_router.post("/exhibits/:id/comments", deng_required, deng_comment_controller.deng_create);
+
+/* 评论删除（本人或管理员） */
+deng_router.delete("/comments/:id", deng_required, deng_comment_controller.deng_remove);
+
+/* 收藏（扩展） */
+deng_router.get("/favorites", deng_required, deng_user_controller.deng_favorite_list);
+deng_router.post("/favorites", deng_required, deng_user_controller.deng_favorite_add);
+deng_router.delete("/favorites/:exhibitId", deng_required, deng_user_controller.deng_favorite_remove);
+
+/* 浏览足迹（扩展） */
+deng_router.get("/history", deng_required, deng_user_controller.deng_history_list);
+deng_router.post("/history", deng_required, deng_user_controller.deng_history_add);
+deng_router.delete("/history/:exhibitId", deng_required, deng_user_controller.deng_history_remove);
+deng_router.delete("/history", deng_required, deng_user_controller.deng_history_clear);
+
+/* AI 荐书（硅基流动代理） */
+deng_router.post("/ai/recommend", deng_required, deng_ai_controller.deng_recommend);
 
 /* 全局搜索 */
 deng_router.get("/search", deng_exhibit_controller.deng_search);
