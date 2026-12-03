@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--
+姓名：邓嘉毅 | 学号：24001010907 |
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f1e6">
+  <title>展览详情 · 书境 BOOKSCAPE</title>
+  <link rel="stylesheet" href="css/deng_base.css">
+  <link rel="stylesheet" href="css/deng_components.css">
+  <link rel="stylesheet" href="css/deng_page.css">
+  <link rel="stylesheet" href="css/deng_animate.css">
+</head>
+<body>
+  <div class="deng_app">
+    <canvas class="deng_canvas" id="deng_canvas"></canvas>
+    <div class="deng_page">
+      <header class="deng_topbar">
+        <a class="deng_topbar__back" href="deng_exhibition_list.html" aria-label="返回展览列表">
+          <svg class="deng_icon" aria-hidden="true"><use href="/images/deng_icons.svg#i-back"></use></svg>
+        </a>
+        <div class="deng_topbar__title">展览详情</div>
+        <div class="deng_topbar__spacer"></div>
+      </header>
+
+      <main id="deng_main">
+        <div class="deng_detail-hero">
+          <div class="deng_skeleton" style="width:100%;height:100%;"></div>
+        </div>
+      </main>
+
+      <div class="deng_actionbar deng_hidden" id="deng_actionbar">
+        <button class="deng_actionbar__icon" id="deng_share_btn" type="button" aria-label="复制链接">
+          <svg class="deng_icon" aria-hidden="true"><use href="/images/deng_icons.svg#i-arrow"></use></svg>
+        </button>
+        <a class="deng_btn deng_btn--red" id="deng_go_exhibits" href="#deng_exhibit_panel">查看展品清单</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/deng_api.js"></script>
+  <script src="js/deng_ui.js"></script>
+  <script src="js/deng_canvas.js"></script>
+  <script src="js/deng_exhibition_detail.js"></script>
+</body>
+</html>
