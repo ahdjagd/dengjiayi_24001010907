@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!--
+姓名：邓嘉毅 | 学号：24001010907 |
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f1e6">
+  <title>登录 · 书境 BOOKSCAPE</title>
+  <link rel="stylesheet" href="css/deng_base.css">
+  <link rel="stylesheet" href="css/deng_components.css">
+  <link rel="stylesheet" href="css/deng_page.css">
+  <link rel="stylesheet" href="css/deng_animate.css">
+</head>
+<body>
+  <div class="deng_app">
+    <canvas class="deng_canvas" id="deng_canvas"></canvas>
+    <div class="deng_page">
+      <header class="deng_topbar">
+        <a class="deng_topbar__back" href="index.html" aria-label="返回首页">
+          <svg class="deng_icon" aria-hidden="true"><use href="/images/deng_icons.svg#i-back"></use></svg>
+        </a>
+        <div class="deng_topbar__title">登录</div>
+        <div class="deng_topbar__spacer"></div>
+      </header>
+
+      <main class="deng_auth">
+        <div class="deng_auth__seal">书</div>
+        <h1 class="deng_auth__title">欢迎回到书境</h1>
+        <p class="deng_auth__desc">登录后收藏展品、记录足迹、参与书评</p>
+
+        <form class="deng_auth__form" id="deng_login_form" novalidate>
+          <div class="deng_field">
+            <label class="deng_field__label" for="deng_username">用户名</label>
+            <input class="deng_input" id="deng_username" type="text" placeholder="请输入用户名" autocomplete="username" maxlength="20">
+          </div>
+          <div class="deng_field">
+            <label class="deng_field__label" for="deng_password">密码</label>
+            <input class="deng_input" id="deng_password" type="password" placeholder="请输入密码" autocomplete="current-password" maxlength="32">
+          </div>
+          <div class="deng_form-error" id="deng_error"></div>
+          <button class="deng_btn deng_btn--red deng_btn--block" type="submit" id="deng_submit">登录</button>
+        </form>
+
+        <div class="deng_auth__demo">
+          演示账号：读者 reader01 / 123456 · 管理员 admin / 123456
+        </div>
+
+        <p class="deng_auth__tip">登录状态保存在本地，阅读接口由 JWT 校验，密码使用 bcrypt 哈希存储。</p>
+
+        <p class="deng_auth__switch">还没有账号？<a href="deng_register.html" id="deng_register_link">立即注册</a></p>
+      </main>
+
+      <footer class="deng_footer">
+        <div class="deng_footer__brand">书境 BOOKSCAPE</div>
+        <div class="deng_footer__meta">邓嘉毅 24001010907 · 移动端图书展览平台</div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/deng_api.js"></script>
+  <script src="js/deng_ui.js"></script>
+  <script src="js/deng_canvas.js"></script>
+  <script src="js/deng_login.js"></script>
+</body>
+</html>

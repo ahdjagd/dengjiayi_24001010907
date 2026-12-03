@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!--
+姓名：邓嘉毅 | 学号：24001010907 |
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f1e6">
+  <title>AI 荐书 · 书境 BOOKSCAPE</title>
+  <link rel="stylesheet" href="css/deng_base.css">
+  <link rel="stylesheet" href="css/deng_components.css">
+  <link rel="stylesheet" href="css/deng_page.css">
+  <link rel="stylesheet" href="css/deng_animate.css">
+</head>
+<body>
+  <div class="deng_app" style="padding-bottom:0;">
+    <canvas class="deng_canvas" id="deng_canvas"></canvas>
+    <div class="deng_page">
+      <header class="deng_topbar">
+        <a class="deng_topbar__back" href="index.html" aria-label="返回首页">
+          <svg class="deng_icon" aria-hidden="true"><use href="/images/deng_icons.svg#i-back"></use></svg>
+        </a>
+        <div class="deng_topbar__title">AI 荐书</div>
+        <div class="deng_topbar__spacer"></div>
+      </header>
+
+      <main class="deng_chat">
+        <section class="deng_chat__intro">
+          <h1 class="deng_chat__intro-title">今天想读点什么？</h1>
+          <p class="deng_chat__intro-desc">
+            告诉我你的兴趣、心情或最近在看的主题，我会结合书境正在展出的书展与精选展品，
+            为你挑选 2-3 本值得读的书。
+          </p>
+          <div class="deng_chat__quick" id="deng_quick">
+            <button type="button" data-q="我想读一些中国当代文学，有什么推荐？">中国当代文学</button>
+            <button type="button" data-q="最近压力有点大，想读一些让人安静下来的书。">让人安静的书</button>
+            <button type="button" data-q="适合和孩子一起读的绘本有哪些？">亲子绘本</button>
+            <button type="button" data-q="想了解中国历史，从哪本书入门比较好？">历史入门</button>
+          </div>
+        </section>
+
+        <div class="deng_chat__list" id="deng_chat_list"></div>
+
+        <p class="deng_chat__hint">由 DeepSeek-V4-Flash 提供支持 · 推荐仅供参考</p>
+      </main>
+
+      <div class="deng_chat__inputbar" id="deng_inputbar">
+        <input class="deng_chat__input" id="deng_chat_input" type="text" maxlength="200" placeholder="描述你的阅读兴趣…" autocomplete="off">
+        <button class="deng_chat__send" id="deng_chat_send" type="button" aria-label="发送">
+          <svg class="deng_icon" aria-hidden="true"><use href="/images/deng_icons.svg#i-arrow"></use></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/deng_api.js"></script>
+  <script src="js/deng_ui.js"></script>
+  <script src="js/deng_canvas.js"></script>
+  <script src="js/deng_ai.js"></script>
+</body>
+</html>
