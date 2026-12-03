@@ -1,122 +1,163 @@
 <!DOCTYPE html>
 <!--
 姓名：邓嘉毅 | 学号：24001010907 |
-时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="图书借阅管理系统 —— 邓嘉毅 24001010907 高级网页设计课程项目">
-  <title>图书借阅管理系统 | 邓嘉毅 24001010907</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f1e6">
+  <meta name="description" content="书境 BOOKSCAPE 图书展览平台 —— 发现正在展出的书展与好书，邓嘉毅 24001010907">
+  <title>书境 BOOKSCAPE · 图书展览平台</title>
   <link rel="stylesheet" href="css/deng_base.css">
-  <link rel="stylesheet" href="css/deng_index.css">
+  <link rel="stylesheet" href="css/deng_components.css">
+  <link rel="stylesheet" href="css/deng_page.css">
+  <link rel="stylesheet" href="css/deng_animate.css">
 </head>
 <body>
-  <canvas id="deng_canvas_bg" class="deng_canvas"></canvas>
-  <div class="deng_glow deng_glow--gold"></div>
-  <div class="deng_glow deng_glow--blue"></div>
+  <div class="deng_app" id="deng_app">
+    <canvas class="deng_canvas" id="deng_canvas"></canvas>
 
-  <header class="deng_header">
-    <a class="deng_brand" href="index.html">
-      <span class="deng_brand__mark">书</span>
-      <span class="deng_brand__text">图书借阅管理系统</span>
-    </a>
-    <div class="deng_meta">
-      <span>邓嘉毅</span>
-      <span class="deng_meta__dot"></span>
-      <span>24001010907</span>
-    </div>
-  </header>
-
-  <main class="deng_main">
-    <section class="deng_hero">
-      <p class="deng_hero__eyebrow">LibraFlow · Library Management</p>
-      <h1 class="deng_hero__title">图书借阅<em>管理系统</em></h1>
-      <p class="deng_hero__desc">
-        以图书馆日常业务为原型的借阅管理平台，涵盖图书检索、科技资讯、图文展示与数据库连接测试。
-        前端使用原生 HTML / CSS / JavaScript 实现，后端为 Node.js + Express，数据存储于 MySQL。
-      </p>
-      <div class="deng_hero__tags">
-        <span class="deng_tag deng_tag--gold">项目类别：模仿</span>
-        <span class="deng_tag"><span class="deng_tag__key">姓名</span>邓嘉毅</span>
-        <span class="deng_tag"><span class="deng_tag__key">学号</span>24001010907</span>
-      </div>
-    </section>
-
-    <section class="deng_nav">
-      <div class="deng_nav__head">
-        <h2 class="deng_nav__title">页面导航</h2>
-        <span class="deng_nav__hint">已完成页面可直接进入，其余模块按计划开发</span>
-      </div>
-      <div class="deng_nav__grid">
-        <a class="deng_card" href="index.html">
-          <div class="deng_card__top">
-            <span class="deng_card__no">01</span>
-            <span class="deng_card__state deng_card__state--done">已完成</span>
-          </div>
-          <h3 class="deng_card__name">首页</h3>
-          <p class="deng_card__desc">项目概览、页面导航与背景书页动画。</p>
-          <span class="deng_card__go">进入页面</span>
+    <div class="deng_page">
+      <header class="deng_topbar">
+        <a class="deng_brand" href="index.html">
+          <span class="deng_brand__seal">书</span>
+          <span>
+            <span class="deng_brand__name">书境</span>
+            <span class="deng_brand__en">BOOKSCAPE</span>
+          </span>
         </a>
-
-        <a class="deng_card" href="database.html">
-          <div class="deng_card__top">
-            <span class="deng_card__no">02</span>
-            <span class="deng_card__state deng_card__state--done">已完成</span>
-          </div>
-          <h3 class="deng_card__name">数据库连接测试</h3>
-          <p class="deng_card__desc">输入 MySQL 用户名与密码发起真实连接，成功与失败均有提示。</p>
-          <span class="deng_card__go">进入页面</span>
-        </a>
-
-        <a class="deng_card" href="deng_news.html">
-          <div class="deng_card__top">
-            <span class="deng_card__no">03</span>
-            <span class="deng_card__state deng_card__state--done">已完成</span>
-          </div>
-          <h3 class="deng_card__name">科技新闻</h3>
-          <p class="deng_card__desc">读取 deng_news 表数据，展示后端接口地址与新闻列表。</p>
-          <span class="deng_card__go">进入页面</span>
-        </a>
-
-        <a class="deng_card" href="deng_gallery.html">
-          <div class="deng_card__top">
-            <span class="deng_card__no">04</span>
-            <span class="deng_card__state deng_card__state--done">已完成</span>
-          </div>
-          <h3 class="deng_card__name">图文列表</h3>
-          <p class="deng_card__desc">读取 deng_gallery 表数据，展示带图片的图文卡片与分类筛选。</p>
-          <span class="deng_card__go">进入页面</span>
-        </a>
-
-        <a class="deng_card" href="deng_books.html">
-          <div class="deng_card__top">
-            <span class="deng_card__no">05</span>
-            <span class="deng_card__state deng_card__state--done">已完成</span>
-          </div>
-          <h3 class="deng_card__name">图书列表</h3>
-          <p class="deng_card__desc">检索 deng_book 表馆藏图书，展示可借数量、馆藏位置与借阅次数。</p>
-          <span class="deng_card__go">进入页面</span>
-        </a>
-
-        <div class="deng_card deng_card--todo">
-          <div class="deng_card__top">
-            <span class="deng_card__no">06</span>
-            <span class="deng_card__state">规划中</span>
-          </div>
-          <h3 class="deng_card__name">借阅记录</h3>
-          <p class="deng_card__desc">查询借阅、续借与归还记录，统计逾期情况。</p>
+        <div class="deng_topbar__actions">
+          <button class="deng_iconbtn" id="deng_search_btn" type="button" aria-label="搜索">
+            <svg class="deng_icon" aria-hidden="true"><use href="/images/deng_icons.svg#i-search"></use></svg>
+          </button>
+          <a class="deng_iconbtn" href="deng_profile.html" aria-label="个人中心">
+            <svg class="deng_icon" aria-hidden="true"><use href="/images/deng_icons.svg#i-user"></use></svg>
+          </a>
         </div>
-      </div>
-    </section>
-  </main>
+      </header>
 
-  <footer class="deng_footer">
-    <span><span class="deng_footer__strong">邓嘉毅</span> · 学号 24001010907 · 高级网页设计课程项目</span>
-    <span>© <span id="deng_year">2026</span> LibraFlow Library · 数据由 Supabase 提供</span>
-  </footer>
+      <main>
+        <section class="deng_hero deng_fade-up">
+          <p class="deng_hero__kick">阅读现场 · 2026 冬</p>
+          <h1 class="deng_hero__title">走进一场<em>书的展览</em></h1>
+          <p class="deng_hero__desc">在城市的书展之间，遇见值得慢慢读的书。</p>
+        </section>
 
+        <section class="deng_carousel deng_fade-up" data-delay="1" aria-label="正在展出的展览">
+          <div class="deng_carousel__viewport">
+            <div class="deng_carousel__track" id="deng_banner_track">
+              <div class="deng_slide"><div class="deng_skeleton" style="width:100%;height:100%;"></div></div>
+            </div>
+            <div class="deng_carousel__dots" id="deng_banner_dots"></div>
+          </div>
+        </section>
+
+        <div class="deng_search">
+          <div class="deng_search__box">
+            <svg class="deng_icon" aria-hidden="true"><use href="/images/deng_icons.svg#i-search"></use></svg>
+            <input class="deng_search__input" id="deng_search_input" type="search" placeholder="搜索展览、图书或作者" autocomplete="off">
+            <button class="deng_iconbtn deng_hidden" id="deng_search_clear" type="button" aria-label="清空" style="width:26px;height:26px;border:none;background:transparent;">
+              <svg class="deng_icon" aria-hidden="true"><use href="/images/deng_icons.svg#i-close"></use></svg>
+            </button>
+          </div>
+          <div class="deng_search__panel deng_hidden" id="deng_search_panel"></div>
+        </div>
+
+        <div class="deng_statbar deng_fade-up" data-delay="2">
+          <div class="deng_statbar__item">
+            <div class="deng_statbar__num" id="deng_stat_exhibition">--<small>场</small></div>
+            <div class="deng_statbar__label">展览</div>
+          </div>
+          <div class="deng_statbar__item">
+            <div class="deng_statbar__num" id="deng_stat_exhibit">--<small>本</small></div>
+            <div class="deng_statbar__label">展品</div>
+          </div>
+          <div class="deng_statbar__item">
+            <div class="deng_statbar__num" id="deng_stat_comment">--<small>条</small></div>
+            <div class="deng_statbar__label">书评</div>
+          </div>
+        </div>
+
+        <section class="deng_section">
+          <div class="deng_section__head">
+            <div>
+              <h2 class="deng_section__title">分类逛展</h2>
+              <p class="deng_section__sub">按兴趣找到你的阅读现场</p>
+            </div>
+            <a class="deng_section__more" href="deng_exhibition_list.html">全部展览
+              <svg class="deng_icon" aria-hidden="true"><use href="/images/deng_icons.svg#i-arrow"></use></svg>
+            </a>
+          </div>
+          <div class="deng_quickgrid" id="deng_category_grid"></div>
+        </section>
+
+        <section class="deng_section">
+          <div class="deng_section__head">
+            <div>
+              <h2 class="deng_section__title">正在展出</h2>
+              <p class="deng_section__sub">这个冬天，城市里的书展</p>
+            </div>
+            <a class="deng_section__more" href="deng_exhibition_list.html?status=ongoing">更多
+              <svg class="deng_icon" aria-hidden="true"><use href="/images/deng_icons.svg#i-arrow"></use></svg>
+            </a>
+          </div>
+          <div class="deng_rail" id="deng_ongoing_rail">
+            <div class="deng_skeleton" style="flex:0 0 212px;height:214px;"></div>
+            <div class="deng_skeleton" style="flex:0 0 212px;height:214px;"></div>
+          </div>
+        </section>
+
+        <section class="deng_section">
+          <div class="deng_section__head">
+            <div>
+              <h2 class="deng_section__title">热门展品</h2>
+              <p class="deng_section__sub">编辑精选 · 值得停留的书</p>
+            </div>
+            <a class="deng_section__more" href="deng_exhibit_list.html?featured=1">更多
+              <svg class="deng_icon" aria-hidden="true"><use href="/images/deng_icons.svg#i-arrow"></use></svg>
+            </a>
+          </div>
+          <div class="deng_grid" id="deng_featured_grid"></div>
+        </section>
+
+        <a class="deng_aibanner deng_fade-up" href="deng_ai.html">
+          <span class="deng_aibanner__kick">
+            <svg class="deng_icon" aria-hidden="true"><use href="/images/deng_icons.svg#i-spark"></use></svg>
+            AI 荐书助手
+          </span>
+          <h2 class="deng_aibanner__title">不知道读什么？<br>让 AI 帮你挑一本。</h2>
+          <p class="deng_aibanner__desc">结合正在展出的书展与精选展品，用一句话描述你的兴趣，得到一份专属书单。</p>
+          <span class="deng_btn">开始对话
+            <svg class="deng_icon" aria-hidden="true"><use href="/images/deng_icons.svg#i-arrow"></use></svg>
+          </span>
+        </a>
+
+        <footer class="deng_footer">
+          <div class="deng_footer__brand">书境 BOOKSCAPE</div>
+          <div class="deng_footer__links">
+            <a href="deng_exhibition_list.html">展览</a>
+            <a href="deng_exhibit_list.html">展品</a>
+            <a href="deng_ai.html">AI 荐书</a>
+            <a href="deng_favorites.html">我的收藏</a>
+            <a href="deng_history.html">浏览足迹</a>
+            <a href="deng_login.html">登录</a>
+            <a href="deng_register.html">注册</a>
+            <a href="deng_profile.html">个人中心</a>
+            <a href="deng_admin.html">管理后台</a>
+            <a href="deng_admin_exhibition.html">展览管理</a>
+            <a href="deng_admin_exhibit.html">展品管理</a>
+            <a href="deng_admin_comment.html">评论审核</a>
+          </div>
+          <div class="deng_footer__meta">移动端图书展览平台 · 邓嘉毅 24001010907 · 2026</div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/deng_api.js"></script>
+  <script src="js/deng_ui.js"></script>
   <script src="js/deng_canvas.js"></script>
   <script src="js/deng_index.js"></script>
 </body>

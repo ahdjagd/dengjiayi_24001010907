@@ -1,0 +1,626 @@
+/*
+姓名：邓嘉毅 | 学号：24001010907 |
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+*/
+/* deng_components.css —— 轮播、卡片、筛选、搜索、Toast、骨架屏等通用组件 */
+
+/* 轮播 */
+.deng_carousel {
+  padding: 6px 18px 0;
+}
+
+.deng_carousel__viewport {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--deng_shadow);
+}
+
+.deng_carousel__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.deng_carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.deng_slide {
+  position: relative;
+  flex: 0 0 100%;
+  height: 310px;
+  scroll-snap-align: center;
+  background: var(--deng_paper_2);
+}
+
+.deng_slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.deng_slide__mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(24, 18, 12, 0.02) 34%, rgba(24, 18, 12, 0.78) 100%);
+}
+
+.deng_slide__body {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 20px;
+  color: #fff7e9;
+}
+
+.deng_slide__date {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 248, 234, 0.18);
+  border: 1px solid rgba(255, 248, 234, 0.32);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  backdrop-filter: blur(4px);
+}
+
+.deng_slide__title {
+  margin-top: 9px;
+  font-family: var(--deng_serif);
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.deng_slide__sub {
+  margin-top: 4px;
+  font-size: 12px;
+  opacity: 0.82;
+  letter-spacing: 0.05em;
+}
+
+.deng_slide__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+.deng_slide__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.deng_slide__meta .deng_icon {
+  width: 13px;
+  height: 13px;
+}
+
+.deng_carousel__dots {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  display: flex;
+  gap: 5px;
+}
+
+.deng_carousel__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 247, 233, 0.45);
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.deng_carousel__dot.is_active {
+  width: 16px;
+  background: #fff7e9;
+}
+
+/* 状态角标 */
+.deng_state {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(24, 18, 12, 0.55);
+  color: #fff7e9;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  backdrop-filter: blur(4px);
+}
+
+/* 展览横滑卡片 */
+.deng_rail {
+  display: flex;
+  gap: 12px;
+  padding: 2px 18px 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+
+.deng_rail::-webkit-scrollbar {
+  display: none;
+}
+
+.deng_excard {
+  position: relative;
+  flex: 0 0 212px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--deng_card);
+  box-shadow: var(--deng_shadow_soft);
+  scroll-snap-align: start;
+  transition: transform 0.2s ease;
+}
+
+.deng_excard:active {
+  transform: scale(0.98);
+}
+
+.deng_excard__media {
+  position: relative;
+  height: 138px;
+  background: var(--deng_paper_2);
+}
+
+.deng_excard__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.deng_excard__body {
+  padding: 11px 13px 13px;
+}
+
+.deng_excard__title {
+  font-family: var(--deng_serif);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.deng_excard__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--deng_ink_3);
+  font-size: 11px;
+}
+
+.deng_excard__meta .deng_icon {
+  width: 12px;
+  height: 12px;
+}
+
+/* 展品网格卡片 */
+.deng_grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  padding: 2px 18px 6px;
+}
+
+.deng_bookcard {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--deng_card);
+  box-shadow: var(--deng_shadow_soft);
+  transition: transform 0.2s ease;
+}
+
+.deng_bookcard:active {
+  transform: scale(0.98);
+}
+
+.deng_bookcard__cover {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: linear-gradient(150deg, #e8ddc8, #d8c9ad);
+  overflow: hidden;
+}
+
+.deng_bookcard__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.deng_bookcard__badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(176, 58, 46, 0.9);
+  color: #fff8ea;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.deng_bookcard__body {
+  padding: 10px 11px 12px;
+}
+
+.deng_bookcard__title {
+  font-family: var(--deng_serif);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.deng_bookcard__author {
+  margin-top: 2px;
+  color: var(--deng_ink_3);
+  font-size: 10px;
+}
+
+.deng_bookcard__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 7px;
+}
+
+.deng_bookcard__price {
+  color: var(--deng_red);
+  font-family: var(--deng_serif);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.deng_bookcard__price small {
+  font-size: 9px;
+  font-weight: 400;
+}
+
+/* 分类胶囊 */
+.deng_chips {
+  display: flex;
+  gap: 8px;
+  padding: 4px 18px 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.deng_chips::-webkit-scrollbar {
+  display: none;
+}
+
+.deng_chip {
+  flex: none;
+  padding: 7px 15px;
+  border: 1px solid var(--deng_line);
+  border-radius: 999px;
+  background: rgba(255, 252, 245, 0.72);
+  color: var(--deng_ink_2);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.deng_chip.is_active {
+  border-color: var(--deng_red);
+  background: var(--deng_red);
+  color: #fff8ea;
+}
+
+.deng_chip small {
+  margin-left: 3px;
+  font-size: 9px;
+  opacity: 0.7;
+}
+
+/* 搜索框与即时结果 */
+.deng_search {
+  position: relative;
+  padding: 10px 18px 4px;
+}
+
+.deng_search__box {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 44px;
+  padding: 0 15px;
+  border: 1px solid var(--deng_line);
+  border-radius: 999px;
+  background: var(--deng_card);
+  box-shadow: var(--deng_shadow_soft);
+}
+
+.deng_search__box .deng_icon {
+  width: 17px;
+  height: 17px;
+  color: var(--deng_ink_3);
+}
+
+.deng_search__input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--deng_ink);
+  font-size: 13px;
+}
+
+.deng_search__input::placeholder {
+  color: var(--deng_ink_3);
+}
+
+.deng_search__panel {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 58px;
+  z-index: 45;
+  max-height: 360px;
+  overflow: auto;
+  border: 1px solid var(--deng_line);
+  border-radius: 16px;
+  background: var(--deng_card);
+  box-shadow: var(--deng_shadow);
+}
+
+.deng_search__group {
+  padding: 8px 0 4px;
+}
+
+.deng_search__label {
+  padding: 2px 14px 4px;
+  color: var(--deng_ink_3);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.deng_search__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.deng_search__item:active {
+  background: var(--deng_red_soft);
+}
+
+.deng_search__thumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--deng_paper_2);
+  flex: none;
+}
+
+.deng_search__name {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.deng_search__hint {
+  padding: 10px 14px;
+  color: var(--deng_ink_3);
+  font-size: 12px;
+}
+
+/* 列表行（收藏 / 足迹 / 后台） */
+.deng_rows {
+  padding: 0 18px;
+}
+
+.deng_row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 16px;
+  background: var(--deng_card);
+  box-shadow: var(--deng_shadow_soft);
+}
+
+.deng_row__thumb {
+  width: 58px;
+  height: 78px;
+  border-radius: 9px;
+  object-fit: cover;
+  background: var(--deng_paper_2);
+  flex: none;
+}
+
+.deng_row__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.deng_row__title {
+  font-family: var(--deng_serif);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.deng_row__meta {
+  margin-top: 2px;
+  color: var(--deng_ink_3);
+  font-size: 11px;
+}
+
+.deng_row__action {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--deng_line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--deng_ink_2);
+  cursor: pointer;
+}
+
+.deng_row__action .deng_icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* 空状态 */
+.deng_empty {
+  padding: 46px 24px;
+  text-align: center;
+  color: var(--deng_ink_3);
+}
+
+.deng_empty__mark {
+  font-family: var(--deng_serif);
+  font-size: 34px;
+  color: rgba(176, 58, 46, 0.28);
+  letter-spacing: 0.2em;
+}
+
+.deng_empty__text {
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+/* 骨架屏 */
+.deng_skeleton {
+  position: relative;
+  overflow: hidden;
+  background: rgba(36, 31, 26, 0.06);
+  border-radius: 12px;
+}
+
+.deng_skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 252, 245, 0.55), transparent);
+  animation: deng_shimmer 1.4s infinite;
+}
+
+.deng_skeleton-card {
+  height: 214px;
+  border-radius: 18px;
+}
+
+/* Toast */
+.deng_toast {
+  position: fixed;
+  left: 50%;
+  bottom: 100px;
+  z-index: 90;
+  max-width: 320px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(36, 31, 26, 0.92);
+  color: #fff8ea;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.deng_toast.is_show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.deng_toast--error {
+  background: rgba(140, 43, 33, 0.94);
+}
+
+/* 加载更多 */
+.deng_loadmore {
+  padding: 16px 18px 6px;
+  text-align: center;
+}
+
+.deng_loadmore .deng_btn {
+  min-width: 168px;
+  color: var(--deng_ink_2);
+  background: transparent;
+  border-color: var(--deng_line);
+}
+
+/* 状态 Tab */
+.deng_tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px 18px 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.deng_tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.deng_tab {
+  position: relative;
+  flex: none;
+  padding: 7px 14px;
+  border: none;
+  background: transparent;
+  color: var(--deng_ink_3);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.deng_tab.is_active {
+  color: var(--deng_ink);
+  font-weight: 700;
+}
+
+.deng_tab.is_active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--deng_red);
+  transform: translateX(-50%);
+}
+
+/* 评分星 */
+.deng_stars {
+  display: inline-flex;
+  gap: 1px;
+  color: var(--deng_gold);
+}
+
+.deng_stars .deng_icon {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+  stroke: none;
+}
+
+.deng_stars .is_off {
+  color: rgba(36, 31, 26, 0.16);
+}
