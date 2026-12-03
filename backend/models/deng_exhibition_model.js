@@ -96,4 +96,60 @@ async function deng_increase_view(deng_id) {
   await deng_pool.query("UPDATE deng_exhibition SET deng_view_count = deng_view_count + 1 WHERE deng_id = ?", [deng_id]);
 }
 
-module.exports = { deng_list, deng_status_counts, deng_categories, deng_find_by_id, deng_ongoing, deng_increase_view };
+/* ------------------------- 后台管理 ------------------------- */
+
+async function deng_admin_list(deng_query) {
+  const deng_cond = deng_build_where(deng_query);
+  const [deng_count_rows] = await deng_pool.query(
+    "SELECT COUNT(*) AS deng_total FROM deng_exhibition" + deng_cond.deng_where,
+    deng_cond.deng_params
+  );
+  const [deng_rows] = await deng_pool.query(
+    "SELECT * FROM deng_exhibition" + deng_cond.deng_where +
+    " ORDER BY deng_id DESC LIMIT ? OFFSET ?",
+    deng_cond.deng_params.concat([deng_query.pageSize, deng_query.offset])
+  );
+  return { deng_total: deng_count_rows[0].deng_total, deng_list: deng_rows };
+}
+
+async function deng_create(deng_data) {
+  const [deng_result] = await deng_pool.query(
+    "INSERT INTO deng_exhibition (deng_title, deng_subtitle, deng_cover, deng_category, deng_city, deng_venue, " +
+    "deng_start_date, deng_end_date, deng_status, deng_organizer, deng_ticket_price, deng_summary, deng_content, " +
+    "deng_view_count, deng_created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, NOW())",
+    [deng_data.title, deng_data.subtitle, deng_data.cover, deng_data.category, deng_data.city, deng_data.venue,
+      deng_data.startDate, deng_data.endDate, deng_data.status, deng_data.organizer, deng_data.ticketPrice,
+      deng_data.summary, deng_data.content]
+  );
+  return deng_find_by_id(deng_result.insertId);
+}
+
+async function deng_update(deng_id, deng_data) {
+  await deng_pool.query(
+    "UPDATE deng_exhibition SET deng_title = ?, deng_subtitle = ?, deng_cover = ?, deng_category = ?, deng_city = ?, " +
+    "deng_venue = ?, deng_start_date = ?, deng_end_date = ?, deng_status = ?, deng_organizer = ?, " +
+    "deng_ticket_price = ?, deng_summary = ?, deng_content = ? WHERE deng_id = ?",
+    [deng_data.title, deng_data.subtitle, deng_data.cover, deng_data.category, deng_data.city, deng_data.venue,
+      deng_data.startDate, deng_data.endDate, deng_data.status, deng_data.organizer, deng_data.ticketPrice,
+      deng_data.summary, deng_data.content, deng_id]
+  );
+  return deng_find_by_id(deng_id);
+}
+
+async function deng_remove(deng_id) {
+  const [deng_result] = await deng_pool.query("DELETE FROM deng_exhibition WHERE deng_id = ?", [deng_id]);
+  return deng_result.affectedRows;
+}
+
+module.exports = {
+  deng_list,
+  deng_status_counts,
+  deng_categories,
+  deng_find_by_id,
+  deng_ongoing,
+  deng_increase_view,
+  deng_admin_list,
+  deng_create,
+  deng_update,
+  deng_remove
+};

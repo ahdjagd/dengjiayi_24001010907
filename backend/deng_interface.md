@@ -57,6 +57,28 @@
 
 ---
 
+## 2026-12-03 11:45 P4 后台管理与统计接口
+
+以下接口均需管理员 token：`Authorization: Bearer <token>`；未登录 HTTP 401，非管理员 HTTP 403。
+
+| 接口路径 | HTTP 方法 | 请求参数（含示例） | 响应格式（含 JSON 示例） | 修改时间 |
+| --- | --- | --- | --- | --- |
+| `/api/admin/stats` | GET | 无 | `{ "code": 0, "msg": "获取看板数据成功", "data": { "overview": { "userCount": 20, "exhibitionCount": 20, "ongoingCount": 6, "exhibitCount": 20, "commentCount": 20, "pendingCount": 2, "favoriteCount": 20, "historyCount": 20 }, "exhibitionCategories": [ { "deng_name": "综合", "deng_value": 6 } ], "exhibitCategories": [ { "deng_name": "文学", "deng_value": 4 } ], "ratings": [ { "deng_rating": 1, "deng_count": 0 } ], "historyTrend": [ { "deng_date": "2026-12-03", "deng_count": 2 } ], "topExhibitions": [ { "deng_name": "北京冬季书展", "deng_value": 3121 } ] } }` | 2026-12-03 11:45 |
+| `/api/admin/users` | GET | Query：`?keyword=reader&page=1&pageSize=10` | `{ "code": 0, "msg": "获取用户列表成功", "data": { "total": 20, "page": 1, "pageSize": 10, "hasMore": true, "list": [ { "deng_id": 1, "deng_username": "admin", "deng_nickname": "策展人邓嘉毅", "deng_role": "admin" } ] } }` | 2026-12-03 11:45 |
+| `/api/admin/exhibitions` | GET | Query：`?keyword=书展&status=ongoing&category=综合&page=1&pageSize=10` | `{ "code": 0, "msg": "获取展览管理列表成功", "data": { "total": 13, "page": 1, "pageSize": 5, "hasMore": true, "list": [ { "deng_id": 20, "deng_title": "三亚海岛书展", "deng_status": "ended" } ] } }` | 2026-12-03 11:45 |
+| `/api/admin/exhibitions` | POST | JSON：`{ "title": "P4接口测试展览", "subtitle": "自动化测试", "category": "综合", "city": "广州", "venue": "测试场馆", "startDate": "2026-12-01", "endDate": "2027-02-01", "organizer": "测试主办方", "ticketPrice": 20, "summary": "……", "content": "……" }`（status 可省略，按日期自动推断） | `{ "code": 0, "msg": "新增展览成功", "data": { "exhibition": { "deng_id": 21, "deng_title": "P4接口测试展览", "deng_status": "ongoing" } } }`；缺字段返回 `{ "code": 400, "msg": "展览名称、副标题、分类、城市、场馆、起止日期、主办方、简介与详情均为必填", "data": null }` | 2026-12-03 11:45 |
+| `/api/admin/exhibitions/:id` | PUT | 路径参数 + 同新增 JSON | `{ "code": 0, "msg": "修改展览成功", "data": { "exhibition": { "deng_id": 21, "deng_title": "P4接口测试展览（改）" } } }`；不存在返回 `{ "code": 404, "msg": "展览不存在", "data": null }` | 2026-12-03 11:45 |
+| `/api/admin/exhibitions/:id` | DELETE | 路径参数：`/api/admin/exhibitions/21` | `{ "code": 0, "msg": "删除展览成功（关联展品已级联删除）", "data": { "id": 21 } }` | 2026-12-03 11:45 |
+| `/api/admin/exhibits` | GET | Query：`?keyword=活着&category=文学&exhibitionId=5&page=1&pageSize=10` | `{ "code": 0, "msg": "获取展品管理列表成功", "data": { "total": 1, "page": 1, "pageSize": 10, "hasMore": false, "list": [ { "deng_id": 1, "deng_title": "活着", "deng_exhibition_title": "成都天府书展" } ] } }` | 2026-12-03 11:45 |
+| `/api/admin/exhibits` | POST | JSON：`{ "exhibitionId": 21, "title": "测试展品书", "author": "测试作者", "publisher": "测试出版社", "publishYear": 2024, "category": "文学", "isbn": "9780000000001", "price": 30, "booth": "T01", "summary": "……", "detail": "……", "isFeatured": 1 }` | `{ "code": 0, "msg": "新增展品成功", "data": { "exhibit": { "deng_id": 21, "deng_title": "测试展品书" } } }`；ISBN 重复返回 `{ "code": 409, "msg": "该 ISBN 已存在", "data": null }` | 2026-12-03 11:45 |
+| `/api/admin/exhibits/:id` | PUT | 路径参数 + 同新增 JSON | `{ "code": 0, "msg": "修改展品成功", "data": { "exhibit": { "deng_id": 21, "deng_price": "35.00" } } }` | 2026-12-03 11:45 |
+| `/api/admin/exhibits/:id` | DELETE | 路径参数：`/api/admin/exhibits/21` | `{ "code": 0, "msg": "删除展品成功", "data": { "id": 21 } }` | 2026-12-03 11:45 |
+| `/api/admin/comments` | GET | Query：`?status=0&keyword=算法&page=1&pageSize=10`（status 0 待审 / 1 通过） | `{ "code": 0, "msg": "获取评论管理列表成功", "data": { "total": 2, "page": 1, "pageSize": 10, "hasMore": false, "list": [ { "deng_id": 19, "deng_content": "……", "deng_rating": 5, "deng_status": 0, "deng_nickname": "书展志愿者", "deng_exhibit_title": "平凡的世界" } ] } }` | 2026-12-03 11:45 |
+| `/api/admin/comments/:id` | PUT | JSON：`{ "status": 1 }` | `{ "code": 0, "msg": "评论已通过审核", "data": { "comment": { "deng_id": 19, "deng_status": 1 } } }`；非法值返回 `{ "code": 400, "msg": "审核状态只能为 0（待审）或 1（通过）", "data": null }` | 2026-12-03 11:45 |
+| `/api/admin/comments/:id` | DELETE | 路径参数：`/api/admin/comments/19` | `{ "code": 0, "msg": "评论已删除", "data": { "id": 19 } }` | 2026-12-03 11:45 |
+
+---
+
 ## 2026-11-30 16:30 新增图书列表接口
 
 | 接口路径 | HTTP 方法 | 请求参数（含示例） | 响应格式（含 JSON 示例） | 修改时间 |

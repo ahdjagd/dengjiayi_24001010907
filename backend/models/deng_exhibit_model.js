@@ -110,6 +110,57 @@ async function deng_count() {
   return deng_rows[0].deng_total;
 }
 
+/* ------------------------- 后台管理 ------------------------- */
+
+async function deng_admin_list(deng_query) {
+  const deng_cond = deng_build_where(deng_query);
+  const [deng_count_rows] = await deng_pool.query(
+    "SELECT COUNT(*) AS deng_total FROM deng_exhibit e" + deng_cond.deng_where,
+    deng_cond.deng_params
+  );
+  const [deng_rows] = await deng_pool.query(
+    "SELECT e.*, x.deng_title AS deng_exhibition_title FROM deng_exhibit e " +
+    "LEFT JOIN deng_exhibition x ON x.deng_id = e.deng_exhibition_id" + deng_cond.deng_where +
+    " ORDER BY e.deng_id DESC LIMIT ? OFFSET ?",
+    deng_cond.deng_params.concat([deng_query.pageSize, deng_query.offset])
+  );
+  return { deng_total: deng_count_rows[0].deng_total, deng_list: deng_rows };
+}
+
+async function deng_find_by_isbn(deng_isbn) {
+  const [deng_rows] = await deng_pool.query("SELECT deng_id FROM deng_exhibit WHERE deng_isbn = ? LIMIT 1", [deng_isbn]);
+  return deng_rows[0] || null;
+}
+
+async function deng_create(deng_data) {
+  const [deng_result] = await deng_pool.query(
+    "INSERT INTO deng_exhibit (deng_exhibition_id, deng_title, deng_author, deng_publisher, deng_publish_year, " +
+    "deng_category, deng_isbn, deng_cover, deng_price, deng_booth, deng_summary, deng_detail, deng_is_featured, " +
+    "deng_view_count, deng_created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, NOW())",
+    [deng_data.exhibitionId, deng_data.title, deng_data.author, deng_data.publisher, deng_data.publishYear,
+      deng_data.category, deng_data.isbn, deng_data.cover, deng_data.price, deng_data.booth, deng_data.summary,
+      deng_data.detail, deng_data.isFeatured]
+  );
+  return deng_find_by_id(deng_result.insertId);
+}
+
+async function deng_update(deng_id, deng_data) {
+  await deng_pool.query(
+    "UPDATE deng_exhibit SET deng_exhibition_id = ?, deng_title = ?, deng_author = ?, deng_publisher = ?, " +
+    "deng_publish_year = ?, deng_category = ?, deng_isbn = ?, deng_cover = ?, deng_price = ?, deng_booth = ?, " +
+    "deng_summary = ?, deng_detail = ?, deng_is_featured = ? WHERE deng_id = ?",
+    [deng_data.exhibitionId, deng_data.title, deng_data.author, deng_data.publisher, deng_data.publishYear,
+      deng_data.category, deng_data.isbn, deng_data.cover, deng_data.price, deng_data.booth, deng_data.summary,
+      deng_data.detail, deng_data.isFeatured, deng_id]
+  );
+  return deng_find_by_id(deng_id);
+}
+
+async function deng_remove(deng_id) {
+  const [deng_result] = await deng_pool.query("DELETE FROM deng_exhibit WHERE deng_id = ?", [deng_id]);
+  return deng_result.affectedRows;
+}
+
 module.exports = {
   deng_list,
   deng_categories,
@@ -118,5 +169,10 @@ module.exports = {
   deng_related,
   deng_featured,
   deng_increase_view,
-  deng_count
+  deng_count,
+  deng_admin_list,
+  deng_find_by_isbn,
+  deng_create,
+  deng_update,
+  deng_remove
 };

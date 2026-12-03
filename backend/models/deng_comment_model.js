@@ -58,4 +58,48 @@ async function deng_remove(deng_id) {
   return deng_result.affectedRows;
 }
 
-module.exports = { deng_list_by_exhibit, deng_count_all, deng_create, deng_find_by_id, deng_remove };
+/* ------------------------- 后台管理 ------------------------- */
+
+async function deng_admin_list(deng_query) {
+  const deng_sql = [];
+  const deng_params = [];
+  if (deng_query.status === "0" || deng_query.status === "1") {
+    deng_sql.push("c.deng_status = ?");
+    deng_params.push(Number(deng_query.status));
+  }
+  if (deng_query.keyword) {
+    deng_sql.push("(c.deng_content LIKE ? OR u.deng_nickname LIKE ? OR e.deng_title LIKE ?)");
+    const deng_k = "%" + deng_query.keyword + "%";
+    deng_params.push(deng_k, deng_k, deng_k);
+  }
+  const deng_where = deng_sql.length ? " WHERE " + deng_sql.join(" AND ") : "";
+
+  const [deng_count_rows] = await deng_pool.query(
+    "SELECT COUNT(*) AS deng_total FROM deng_comment c " +
+    "JOIN deng_user u ON u.deng_id = c.deng_user_id JOIN deng_exhibit e ON e.deng_id = c.deng_exhibit_id" + deng_where,
+    deng_params
+  );
+  const [deng_rows] = await deng_pool.query(
+    "SELECT c.*, u.deng_nickname, u.deng_avatar, e.deng_title AS deng_exhibit_title " +
+    "FROM deng_comment c JOIN deng_user u ON u.deng_id = c.deng_user_id " +
+    "JOIN deng_exhibit e ON e.deng_id = c.deng_exhibit_id" + deng_where +
+    " ORDER BY c.deng_id DESC LIMIT ? OFFSET ?",
+    deng_params.concat([deng_query.pageSize, deng_query.offset])
+  );
+  return { deng_total: deng_count_rows[0].deng_total, deng_list: deng_rows };
+}
+
+async function deng_update_status(deng_id, deng_status) {
+  await deng_pool.query("UPDATE deng_comment SET deng_status = ? WHERE deng_id = ?", [deng_status, deng_id]);
+  return deng_find_by_id(deng_id);
+}
+
+module.exports = {
+  deng_list_by_exhibit,
+  deng_count_all,
+  deng_create,
+  deng_find_by_id,
+  deng_remove,
+  deng_admin_list,
+  deng_update_status
+};

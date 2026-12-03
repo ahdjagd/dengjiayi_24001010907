@@ -51,4 +51,29 @@ async function deng_count_stats(deng_id) {
   return deng_rows[0];
 }
 
-module.exports = { deng_find_by_username, deng_find_by_id, deng_create, deng_update_profile, deng_count_stats };
+/* 后台用户列表 */
+async function deng_admin_list(deng_query) {
+  const deng_sql = [];
+  const deng_params = [];
+  if (deng_query.keyword) {
+    deng_sql.push("(deng_username LIKE ? OR deng_nickname LIKE ?)");
+    const deng_k = "%" + deng_query.keyword + "%";
+    deng_params.push(deng_k, deng_k);
+  }
+  const deng_where = deng_sql.length ? " WHERE " + deng_sql.join(" AND ") : "";
+  const [deng_count_rows] = await deng_pool.query("SELECT COUNT(*) AS deng_total FROM deng_user" + deng_where, deng_params);
+  const [deng_rows] = await deng_pool.query(
+    "SELECT " + DENG_FIELDS + " FROM deng_user" + deng_where + " ORDER BY deng_id ASC LIMIT ? OFFSET ?",
+    deng_params.concat([deng_query.pageSize, deng_query.offset])
+  );
+  return { deng_total: deng_count_rows[0].deng_total, deng_list: deng_rows };
+}
+
+module.exports = {
+  deng_find_by_username,
+  deng_find_by_id,
+  deng_create,
+  deng_update_profile,
+  deng_count_stats,
+  deng_admin_list
+};

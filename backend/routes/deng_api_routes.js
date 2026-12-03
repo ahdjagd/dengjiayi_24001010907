@@ -12,8 +12,12 @@ const deng_exhibit_controller = require("../controllers/deng_exhibit_controller"
 const deng_user_controller = require("../controllers/deng_user_controller");
 const deng_comment_controller = require("../controllers/deng_comment_controller");
 const deng_ai_controller = require("../controllers/deng_ai_controller");
+const deng_admin_controller = require("../controllers/deng_admin_controller");
+const deng_admin_exhibition_controller = require("../controllers/deng_admin_exhibition_controller");
+const deng_admin_exhibit_controller = require("../controllers/deng_admin_exhibit_controller");
+const deng_admin_comment_controller = require("../controllers/deng_admin_comment_controller");
 const deng_db_controller = require("../controllers/deng_db_controller");
-const { deng_optional, deng_required } = require("../middleware/deng_auth");
+const { deng_optional, deng_required, deng_admin } = require("../middleware/deng_auth");
 
 const deng_router = express.Router();
 
@@ -67,5 +71,23 @@ deng_router.post("/ai/recommend", deng_required, deng_ai_controller.deng_recomme
 
 /* 全局搜索 */
 deng_router.get("/search", deng_exhibit_controller.deng_search);
+
+/* 后台管理（必须是管理员） */
+deng_router.get("/admin/stats", deng_admin, deng_admin_controller.deng_stats);
+deng_router.get("/admin/users", deng_admin, deng_admin_controller.deng_users);
+
+deng_router.get("/admin/exhibitions", deng_admin, deng_admin_exhibition_controller.deng_list);
+deng_router.post("/admin/exhibitions", deng_admin, deng_admin_exhibition_controller.deng_create);
+deng_router.put("/admin/exhibitions/:id", deng_admin, deng_admin_exhibition_controller.deng_update);
+deng_router.delete("/admin/exhibitions/:id", deng_admin, deng_admin_exhibition_controller.deng_remove);
+
+deng_router.get("/admin/exhibits", deng_admin, deng_admin_exhibit_controller.deng_list);
+deng_router.post("/admin/exhibits", deng_admin, deng_admin_exhibit_controller.deng_create);
+deng_router.put("/admin/exhibits/:id", deng_admin, deng_admin_exhibit_controller.deng_update);
+deng_router.delete("/admin/exhibits/:id", deng_admin, deng_admin_exhibit_controller.deng_remove);
+
+deng_router.get("/admin/comments", deng_admin, deng_admin_comment_controller.deng_list);
+deng_router.put("/admin/comments/:id", deng_admin, deng_admin_comment_controller.deng_update);
+deng_router.delete("/admin/comments/:id", deng_admin, deng_admin_comment_controller.deng_remove);
 
 module.exports = deng_router;
