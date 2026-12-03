@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!--
+姓名：邓嘉毅 | 学号：24001010907 |
+时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库连接测试 | 图书借阅管理系统</title>
+  <link rel="stylesheet" href="css/deng_base.css">
+  <link rel="stylesheet" href="css/deng_content.css">
+</head>
+<body>
+  <canvas id="deng_canvas_bg" class="deng_canvas"></canvas>
+  <div class="deng_glow deng_glow--gold"></div>
+  <div class="deng_glow deng_glow--blue"></div>
+
+  <header class="deng_header">
+    <a class="deng_brand" href="index.html">
+      <span class="deng_brand__mark">书</span>
+      <span class="deng_brand__text">图书借阅管理系统</span>
+    </a>
+    <div class="deng_meta">
+      <span>邓嘉毅</span>
+      <span class="deng_meta__dot"></span>
+      <span>24001010907</span>
+    </div>
+  </header>
+
+  <main class="deng_main">
+    <a class="deng_back" href="index.html">← 返回首页</a>
+
+    <section class="deng_page_head">
+      <h1 class="deng_page_title">数据库连接测试</h1>
+      <p class="deng_page_desc">
+        输入 MySQL 的用户名与密码发起真实连接，后台使用 mysql2 建立连接并返回服务器版本、字符集与表信息。
+        连接成功与失败都会在下方给出提示，同时输出到浏览器控制台。
+      </p>
+      <div class="deng_api_bar">
+        <span class="deng_api_bar__tag">POST</span>
+        <span>后端接口：</span>
+        <a class="deng_api_link" id="deng_api_link" href="http://localhost:9907/api/db/test" target="_blank" rel="noopener">http://localhost:9907/api/db/test</a>
+      </div>
+    </section>
+
+    <section class="deng_panel">
+      <h2 class="deng_panel__title">MySQL 连接信息</h2>
+      <form class="deng_form" id="deng_db_form" autocomplete="off">
+        <label class="deng_field">
+          <span class="deng_label">用户名</span>
+          <input class="deng_input" id="deng_db_user" name="user" type="text" value="root" placeholder="例如 root" required>
+        </label>
+        <label class="deng_field">
+          <span class="deng_label">密码</span>
+          <input class="deng_input" id="deng_db_password" name="password" type="password" value="" placeholder="请输入 MySQL 密码" required>
+        </label>
+        <label class="deng_field">
+          <span class="deng_label">主机</span>
+          <input class="deng_input" id="deng_db_host" name="host" type="text" value="127.0.0.1" placeholder="127.0.0.1">
+        </label>
+        <label class="deng_field">
+          <span class="deng_label">端口</span>
+          <input class="deng_input" id="deng_db_port" name="port" type="number" value="3306" placeholder="3306">
+        </label>
+        <label class="deng_field">
+          <span class="deng_label">数据库名</span>
+          <input class="deng_input" id="deng_db_name" name="database" type="text" value="deng_library" placeholder="deng_library">
+        </label>
+        <div class="deng_actions">
+          <button class="deng_btn" id="deng_db_submit" type="submit">连接数据库</button>
+          <span class="deng_hint">默认账号取自 backend/.env，可直接点击连接</span>
+        </div>
+      </form>
+
+      <div class="deng_result" id="deng_db_result" hidden></div>
+    </section>
+  </main>
+
+  <footer class="deng_footer">
+    <span><span class="deng_footer__strong">邓嘉毅</span> · 学号 24001010907 · 高级网页设计课程项目</span>
+    <span>© <span id="deng_year">2026</span> LibraFlow Library</span>
+  </footer>
+
+  <script src="js/deng_canvas.js"></script>
+  <script src="js/deng_api.js"></script>
+  <script src="js/deng_database.js"></script>
+</body>
+</html>

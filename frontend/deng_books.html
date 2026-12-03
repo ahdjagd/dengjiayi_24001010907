@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!--
+姓名：邓嘉毅 | 学号：24001010907 |
+时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图书列表 | 图书借阅管理系统</title>
+  <link rel="stylesheet" href="css/deng_base.css">
+  <link rel="stylesheet" href="css/deng_content.css">
+</head>
+<body>
+  <canvas id="deng_canvas_bg" class="deng_canvas"></canvas>
+  <div class="deng_glow deng_glow--gold"></div>
+  <div class="deng_glow deng_glow--blue"></div>
+
+  <header class="deng_header">
+    <a class="deng_brand" href="index.html">
+      <span class="deng_brand__mark">书</span>
+      <span class="deng_brand__text">图书借阅管理系统</span>
+    </a>
+    <div class="deng_meta">
+      <span>邓嘉毅</span>
+      <span class="deng_meta__dot"></span>
+      <span>24001010907</span>
+    </div>
+  </header>
+
+  <main class="deng_main">
+    <a class="deng_back" href="index.html">← 返回首页</a>
+
+    <section class="deng_page_head">
+      <h1 class="deng_page_title">图书列表</h1>
+      <p class="deng_page_desc">
+        馆藏图书数据存放在 MySQL 数据表 <strong>deng_book</strong> 中，可按书名、作者、出版社、ISBN 检索，
+        并按分类筛选，展示可借数量与馆藏位置。
+      </p>
+      <div class="deng_api_bar">
+        <span class="deng_api_bar__tag">GET</span>
+        <span>后端接口：</span>
+        <a class="deng_api_link" id="deng_book_api" href="http://localhost:9907/api/books" target="_blank" rel="noopener">http://localhost:9907/api/books</a>
+      </div>
+    </section>
+
+    <div class="deng_toolbar" id="deng_book_toolbar">
+      <input class="deng_input" id="deng_book_keyword" type="text" placeholder="输入书名、作者、出版社或 ISBN，回车搜索">
+      <button class="deng_btn" id="deng_book_search" type="button">搜索</button>
+      <span class="deng_count" id="deng_book_count">加载中…</span>
+    </div>
+
+    <section class="deng_book_grid" id="deng_book_grid">
+      <div class="deng_state">正在加载图书数据…</div>
+    </section>
+  </main>
+
+  <footer class="deng_footer">
+    <span><span class="deng_footer__strong">邓嘉毅</span> · 学号 24001010907 · 高级网页设计课程项目</span>
+    <span>© <span id="deng_year">2026</span> LibraFlow Library</span>
+  </footer>
+
+  <script src="js/deng_canvas.js"></script>
+  <script src="js/deng_api.js"></script>
+  <script src="js/deng_books.js"></script>
+</body>
+</html>

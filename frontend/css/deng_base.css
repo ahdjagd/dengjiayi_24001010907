@@ -1,0 +1,211 @@
+/*
+姓名：邓嘉毅 | 学号：24001010907 |
+时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+*/
+/* deng_base.css —— 全局基础样式、变量、页头页脚 */
+
+:root {
+  --deng_bg: #080c12;
+  --deng_bg_soft: #0e1520;
+  --deng_panel: rgba(18, 26, 38, 0.72);
+  --deng_line: rgba(255, 255, 255, 0.08);
+  --deng_line_strong: rgba(224, 184, 123, 0.35);
+  --deng_fg: #e9eef6;
+  --deng_fg_muted: #8fa0b6;
+  --deng_gold: #e0b87b;
+  --deng_gold_soft: rgba(224, 184, 123, 0.14);
+  --deng_green: #6fd3a2;
+  --deng_radius: 18px;
+  --deng_shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --deng_max_width: 1120px;
+  --deng_font_cn: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  --deng_font_serif: "Songti SC", "STSong", "SimSun", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% -10%, #16202e 0%, var(--deng_bg) 55%) fixed;
+  color: var(--deng_fg);
+  font-family: var(--deng_font_cn);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 背景 canvas 与光晕 */
+.deng_canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.deng_glow {
+  position: fixed;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+}
+
+.deng_glow--gold {
+  top: -180px;
+  right: -120px;
+  width: 520px;
+  height: 520px;
+  background: rgba(224, 184, 123, 0.16);
+}
+
+.deng_glow--blue {
+  bottom: -220px;
+  left: -160px;
+  width: 560px;
+  height: 560px;
+  background: rgba(76, 132, 210, 0.14);
+}
+
+/* 页头 */
+.deng_header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: var(--deng_max_width);
+  margin: 0 auto;
+  padding: 26px 28px 0;
+}
+
+.deng_brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.deng_brand__mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid var(--deng_line_strong);
+  background: linear-gradient(150deg, rgba(224, 184, 123, 0.26), rgba(224, 184, 123, 0.04));
+  color: var(--deng_gold);
+  font-family: var(--deng_font_serif);
+  font-size: 19px;
+}
+
+.deng_brand__text {
+  font-size: 16px;
+}
+
+.deng_meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--deng_fg_muted);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.deng_meta__dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--deng_gold);
+  opacity: 0.8;
+}
+
+/* 主体容器 */
+.deng_main {
+  position: relative;
+  z-index: 2;
+  max-width: var(--deng_max_width);
+  margin: 0 auto;
+  padding: 56px 28px 72px;
+}
+
+/* 标签 */
+.deng_tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid var(--deng_line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--deng_fg_muted);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.deng_tag__key {
+  color: var(--deng_fg);
+  font-weight: 600;
+}
+
+.deng_tag--gold {
+  border-color: var(--deng_line_strong);
+  background: var(--deng_gold_soft);
+  color: var(--deng_gold);
+}
+
+/* 页脚 */
+.deng_footer {
+  position: relative;
+  z-index: 2;
+  max-width: var(--deng_max_width);
+  margin: 0 auto;
+  padding: 0 28px 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--deng_line);
+  padding-top: 22px;
+  color: var(--deng_fg_muted);
+  font-size: 13px;
+}
+
+.deng_footer__strong {
+  color: var(--deng_fg);
+}
+
+@media (max-width: 720px) {
+  .deng_header {
+    padding: 20px 18px 0;
+  }
+
+  .deng_main {
+    padding: 36px 18px 56px;
+  }
+
+  .deng_footer {
+    padding: 20px 18px 32px;
+  }
+
+  .deng_meta {
+    display: none;
+  }
+}
