@@ -2,7 +2,7 @@
 姓名：邓嘉毅 | 学号：24001010907 |
 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
 */
-/* deng_init_db.js —— 读取 .env 凭据并执行 sql/deng_init.sql 完成建库建表与数据写入 */
+/* deng_init_db.js —— 读取 .env 凭据并执行 sql/deng_exhibition.sql 完成建表与数据写入 */
 
 const fs = require("fs");
 const path = require("path");
@@ -11,7 +11,7 @@ const mysql = require("mysql2/promise");
 require("dotenv").config({ path: path.join(__dirname, ".env") });
 
 async function deng_init() {
-  const deng_sql_file = process.argv[2] || "sql/deng_init.sql";
+  const deng_sql_file = process.argv[2] || "sql/deng_exhibition.sql";
   const deng_sql_path = path.join(__dirname, deng_sql_file);
   const deng_sql = fs.readFileSync(deng_sql_path, "utf8");
 

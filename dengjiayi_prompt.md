@@ -9,3 +9,4 @@
 | 2026-11-30 16:30 | 好的，执行吧（启动后台并打开项目；随后继续开发规划中的图书列表模块：新建 deng_book 表 20 条数据、/api/books 接口与图书列表页面） | DeepSeek-V4.1-Flash |
 | 2026-12-03 10:00 | 阶段2：git 提交。需求分析，solo 模式的 /spec 或 /plan 方式下进行系统规划，扩展确定。你的题目：图书展览平台；项目：移动端；git 仓库地址：https://github.com/ahdjagd/dengjiayi_24001010907.git；硅基流动 api-key（省略）；首页仿照首页.jpg 完成（后改为原创设计）。决策：就地改造现有项目、路径 A 本地 MySQL、扩展选择收藏与足迹 + 评论互动。 | DeepSeek-V4.1-Flash |
 | 2026-12-03 10:25 | 按批准的系统规划执行 P1：新建 deng_exhibition.sql，重建 deng_user / deng_exhibition / deng_exhibit / deng_favorite / deng_history / deng_comment 六张表，每表 20 条真实业务测试数据，并执行建库。 | DeepSeek-V4.1-Flash |
+| 2026-12-03 10:50 | 执行 P2：实现认证（注册/登录/当前用户/资料修改，bcrypt + JWT）与公开读取接口（/api/home 聚合、展览列表与详情、展品列表与详情、展品评论读取、全局搜索），统一 {code,msg,data} 响应，删除旧新闻/图文/图书后端代码与旧 SQL。 | DeepSeek-V4.1-Flash |

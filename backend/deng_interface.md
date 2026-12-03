@@ -9,6 +9,27 @@
 
 ---
 
+## 2026-12-03 10:50 P2 认证与展览展品读取接口（图书展览平台）
+
+统一响应 `{ "code": 0, "msg": "提示信息", "data": {} }`；需要登录的接口在请求头携带 `Authorization: Bearer <token>`；未登录返回 HTTP 401 + `code=401`，无权限返回 HTTP 403 + `code=403`。
+
+| 接口路径 | HTTP 方法 | 请求参数（含示例） | 响应格式（含 JSON 示例） | 修改时间 |
+| --- | --- | --- | --- | --- |
+| `/api/health` | GET | 无 | `{ "code": 0, "msg": "书境·图书展览平台服务运行正常", "data": { "port": 9907, "time": "2026-12-03T02:50:00.000Z" } }` | 2026-12-03 10:50 |
+| `/api/home` | GET | 无 | `{ "code": 0, "msg": "获取首页数据成功", "data": { "banners": [ { "deng_id": 2, "deng_title": "北京冬季书展", "deng_cover": "/images/exhibitions/deng_exhibition_02.jpg", "deng_city": "北京", "deng_status": "ongoing" } ], "categories": [ { "deng_category": "综合", "deng_count": 6 } ], "ongoing": [ /* 4 条 */ ], "featured": [ /* 6 条精选展品 */ ], "stats": { "exhibitionTotal": 20, "ongoingCount": 6, "exhibitTotal": 20, "commentTotal": 18 } } }` | 2026-12-03 10:50 |
+| `/api/exhibitions` | GET | Query：`?status=ongoing&category=文学&city=上海&keyword=书展&page=1&pageSize=10`（均可省略；status 取 ongoing/upcoming/ended） | `{ "code": 0, "msg": "获取展览列表成功", "data": { "total": 6, "page": 1, "pageSize": 3, "hasMore": true, "list": [ { "deng_id": 2, "deng_title": "北京冬季书展", "deng_subtitle": "围炉读好书", "deng_status": "ongoing", "deng_start_date": "2026-11-25", "deng_end_date": "2026-12-10", "deng_ticket_price": "0.00" } ], "statusCounts": { "all": 20, "ongoing": 6, "upcoming": 6, "ended": 8 }, "categories": [ { "deng_category": "综合", "deng_count": 6 } ] } }` | 2026-12-03 10:50 |
+| `/api/exhibitions/:id` | GET | 路径参数：`/api/exhibitions/1` | `{ "code": 0, "msg": "获取展览详情成功", "data": { "exhibition": { "deng_id": 1, "deng_title": "上海国际童书展", "deng_content": "……" }, "exhibits": [ { "deng_id": 16, "deng_title": "小王子", "deng_author": "圣埃克苏佩里", "deng_cover": "/images/exhibits/deng_exhibit_16.jpg" } ], "exhibitCount": 2 } }`；不存在返回 `{ "code": 1, "msg": "未找到编号为 99 的展览", "data": null }` | 2026-12-03 10:50 |
+| `/api/exhibits` | GET | Query：`?category=文学&keyword=活着&exhibitionId=5&featured=1&page=1&pageSize=10` | `{ "code": 0, "msg": "获取展品列表成功", "data": { "total": 1, "page": 1, "pageSize": 10, "hasMore": false, "list": [ { "deng_id": 1, "deng_exhibition_id": 5, "deng_title": "活着", "deng_author": "余华", "deng_category": "文学", "deng_isbn": "9787506365437", "deng_cover": "/images/exhibits/deng_exhibit_01.jpg", "deng_price": "28.00", "deng_booth": "A01", "deng_is_featured": 1, "deng_exhibition_title": "成都天府书展", "deng_city": "成都" } ], "categories": [ { "deng_category": "文学", "deng_count": 4 } ] } }` | 2026-12-03 10:50 |
+| `/api/exhibits/:id` | GET | 路径参数：`/api/exhibits/1` | `{ "code": 0, "msg": "获取展品详情成功", "data": { "exhibit": { "deng_id": 1, "deng_title": "活着", "deng_detail": "……", "deng_exhibition_title": "成都天府书展" }, "commentSummary": { "total": 2, "avgRating": 5 }, "comments": [ { "deng_id": 1, "deng_content": "……", "deng_rating": 5, "deng_nickname": "书虫小林", "deng_avatar": "/images/avatars/deng_avatar_02.jpg" } ], "related": [ { "deng_id": 15, "deng_title": "月亮与六便士" } ] } }` | 2026-12-03 10:50 |
+| `/api/exhibits/:id/comments` | GET | Query：`?page=1&pageSize=10` | `{ "code": 0, "msg": "获取评论列表成功", "data": { "total": 2, "page": 1, "pageSize": 10, "hasMore": false, "list": [ { "deng_id": 17, "deng_content": "现场有读者在分享读后感，氛围很好。", "deng_rating": 5, "deng_nickname": "沉浸阅读者" } ], "avgRating": 5 } }` | 2026-12-03 10:50 |
+| `/api/search` | GET | Query：`?keyword=书展` | `{ "code": 0, "msg": "搜索成功", "data": { "keyword": "书展", "exhibitionTotal": 13, "exhibitTotal": 0, "exhibitions": [ /* 最多 5 条 */ ], "exhibits": [ /* 最多 10 条 */ ] } }`；keyword 为空返回 `{ "code": 1, "msg": "请输入搜索关键词", "data": null }` | 2026-12-03 10:50 |
+| `/api/auth/register` | POST | JSON：`{ "username": "deng_test_02", "password": "123456", "nickname": "中文昵称测试" }`（用户名 3-20 位字母数字下划线，密码 6-32 位，昵称 2-20 字） | 成功：`{ "code": 0, "msg": "注册成功", "data": { "token": "eyJhbGciOi...", "user": { "id": 21, "username": "deng_test_02", "nickname": "中文昵称测试", "avatar": "/images/avatars/deng_avatar_02.jpg", "role": "user" } } }`；重名：`{ "code": 409, "msg": "该用户名已被注册", "data": null }` | 2026-12-03 10:50 |
+| `/api/auth/login` | POST | JSON：`{ "username": "reader01", "password": "123456" }` | 成功：`{ "code": 0, "msg": "登录成功", "data": { "token": "eyJhbGciOi...", "user": { "id": 2, "username": "reader01", "nickname": "书虫小林", "role": "user" } } }`；失败：`{ "code": 401, "msg": "用户名或密码错误", "data": null }` | 2026-12-03 10:50 |
+| `/api/auth/me` | GET | Header：`Authorization: Bearer <token>` | `{ "code": 0, "msg": "获取当前用户成功", "data": { "user": { "id": 2, "username": "reader01", "nickname": "书虫小林", "role": "user" }, "stats": { "favoriteCount": 3, "historyCount": 3, "commentCount": 2 } } }`；无 token 返回 HTTP 401 `{ "code": 401, "msg": "请先登录后再操作", "data": null }` | 2026-12-03 10:50 |
+| `/api/auth/profile` | PUT | Header：`Authorization: Bearer <token>`；JSON：`{ "nickname": "昵称已更新", "avatar": "/images/avatars/deng_avatar_05.jpg" }` | `{ "code": 0, "msg": "资料修改成功", "data": { "user": { "id": 2, "nickname": "昵称已更新", "avatar": "/images/avatars/deng_avatar_05.jpg" } } }`；头像非法返回 `{ "code": 400, "msg": "头像地址不合法", "data": null }` | 2026-12-03 10:50 |
+
+---
+
 ## 2026-11-30 16:30 新增图书列表接口
 
 | 接口路径 | HTTP 方法 | 请求参数（含示例） | 响应格式（含 JSON 示例） | 修改时间 |
