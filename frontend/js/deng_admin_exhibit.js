@@ -97,7 +97,7 @@
       '<div class="deng_field"><label class="deng_field__label">是否精选</label><select class="deng_input" id="f_featured">' +
       '<option value="0"' + (deng.deng_is_featured ? "" : " selected") + ">普通展品</option>" +
       '<option value="1"' + (deng.deng_is_featured ? " selected" : "") + ">精选展品</option></select></div>" +
-      '<div class="deng_field deng_field--full"><label class="deng_field__label">封面路径</label><input class="deng_input" id="f_cover" value="' + deng_esc(deng.deng_cover || "/images/exhibits/deng_exhibit_01.jpg") + '"></div>' +
+      '<div class="deng_field deng_field--full"><label class="deng_field__label">封面路径</label><input class="deng_input" id="f_cover" value="' + deng_esc(deng.deng_cover || "images/exhibits/deng_exhibit_01.jpg") + '"></div>' +
       '<div class="deng_field deng_field--full"><label class="deng_field__label">简介 *</label><textarea class="deng_input deng_textarea" id="f_summary" maxlength="300">' + deng_esc(deng.deng_summary || "") + "</textarea></div>" +
       '<div class="deng_field deng_field--full"><label class="deng_field__label">详细介绍 *</label><textarea class="deng_input deng_textarea" id="f_detail" style="min-height:96px;">' + deng_esc(deng.deng_detail || "") + "</textarea></div>" +
       "</div>"

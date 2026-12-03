@@ -421,3 +421,21 @@ INSERT INTO `deng_comment` (`deng_user_id`, `deng_exhibit_id`, `deng_content`, `
 
 ```
 
+
+## 2026-12-03 17:30 图片路径改为相对路径（适配 GitHub Pages 子路径）
+
+```sql
+-- 姓名：邓嘉毅 | 学号：24001010907
+-- 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-- 说明：GitHub Pages 站点位于仓库子路径 /dengjiayi_24001010907/，根绝对路径 /images/ 会 404，
+--       统一改为相对路径 images/（前端 HTML/JS 与后端默认头像、默认封面同步调整）。
+USE `deng_library`;
+UPDATE `deng_user`       SET `deng_avatar` = REPLACE(`deng_avatar`, '/images/', 'images/');
+UPDATE `deng_exhibition` SET `deng_cover`  = REPLACE(`deng_cover`,  '/images/', 'images/');
+UPDATE `deng_exhibit`    SET `deng_cover`  = REPLACE(`deng_cover`,  '/images/', 'images/');
+
+-- 执行结果校验
+-- SELECT `deng_avatar` FROM `deng_user`       LIMIT 1;  -- images/avatars/deng_avatar_01.jpg
+-- SELECT `deng_cover`  FROM `deng_exhibition` LIMIT 1;  -- images/exhibitions/deng_exhibition_01.jpg
+-- SELECT `deng_cover`  FROM `deng_exhibit`    LIMIT 1;  -- images/exhibits/deng_exhibit_01.jpg
+```

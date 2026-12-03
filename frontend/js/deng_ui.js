@@ -6,7 +6,7 @@
 
 /* 本地 SVG 雪碧图图标 */
 function deng_icon(deng_name, deng_extra) {
-  return '<svg class="deng_icon ' + (deng_extra || "") + '" aria-hidden="true"><use href="/images/deng_icons.svg#i-' + deng_name + '"></use></svg>';
+  return '<svg class="deng_icon ' + (deng_extra || "") + '" aria-hidden="true"><use href="images/deng_icons.svg#i-' + deng_name + '"></use></svg>';
 }
 
 /* HTML 转义 */
@@ -77,7 +77,7 @@ function deng_price_text(deng_price) {
 function deng_stars(deng_rating) {
   let deng_html = '<span class="deng_stars">';
   for (let deng_i = 1; deng_i <= 5; deng_i += 1) {
-    deng_html += '<svg class="deng_icon' + (deng_i > deng_rating ? " is_off" : "") + '" aria-hidden="true"><use href="/images/deng_icons.svg#i-star"></use></svg>';
+    deng_html += '<svg class="deng_icon' + (deng_i > deng_rating ? " is_off" : "") + '" aria-hidden="true"><use href="images/deng_icons.svg#i-star"></use></svg>';
   }
   return deng_html + "</span>";
 }

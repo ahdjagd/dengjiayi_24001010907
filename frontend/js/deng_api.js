@@ -46,6 +46,24 @@ function deng_query(deng_params) {
   return deng_str ? "?" + deng_str : "";
 }
 
+/* 将后端返回的 /images/ 绝对路径转为相对路径，兼容 GitHub Pages 子目录部署 */
+function deng_normalize_assets(deng_value) {
+  if (typeof deng_value === "string") {
+    return deng_value.indexOf("/images/") === 0 ? deng_value.slice(1) : deng_value;
+  }
+  if (Array.isArray(deng_value)) {
+    return deng_value.map(deng_normalize_assets);
+  }
+  if (deng_value && typeof deng_value === "object") {
+    const deng_out = {};
+    Object.keys(deng_value).forEach(function (deng_key) {
+      deng_out[deng_key] = deng_normalize_assets(deng_value[deng_key]);
+    });
+    return deng_out;
+  }
+  return deng_value;
+}
+
 /* ---------- 统一请求 ---------- */
 async function deng_request(deng_path, deng_options) {
   const deng_opts = deng_options || {};
@@ -70,6 +88,7 @@ async function deng_request(deng_path, deng_options) {
     return { code: deng_res.status, msg: "响应解析失败", data: null };
   });
   console.log("[api] 响应", deng_json);
+  const deng_fixed_json = deng_normalize_assets(deng_json);
 
   if (deng_res.status === 401 && deng_token && !deng_opts.noAuthRedirect) {
     deng_clear_login();
@@ -81,7 +100,7 @@ async function deng_request(deng_path, deng_options) {
       location.href = "deng_login.html?redirect=" + encodeURIComponent(deng_page);
     }, 600);
   }
-  return deng_json;
+  return deng_fixed_json;
 }
 
 /* 当前页面文件名，用于登录回跳 */

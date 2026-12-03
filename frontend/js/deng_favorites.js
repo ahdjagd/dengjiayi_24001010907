@@ -23,7 +23,7 @@
       '<div class="deng_row__meta deng_clamp1">' + deng_esc(deng_item.deng_exhibition_title || "") + "</div>" +
       "</a>" +
       '<button class="deng_row__action" type="button" data-remove="' + deng_item.deng_exhibit_id + '" aria-label="取消收藏">' +
-      '<svg class="deng_icon" aria-hidden="true"><use href="/images/deng_icons.svg#i-trash"></use></svg></button>' +
+      '<svg class="deng_icon" aria-hidden="true"><use href="images/deng_icons.svg#i-trash"></use></svg></button>' +
       "</div>"
     );
   }

@@ -21,7 +21,8 @@ async function deng_init() {
     user: process.env.DB_USER || "root",
     password: process.env.DB_PASSWORD || "",
     multipleStatements: true,
-    charset: "utf8mb4"
+    charset: "utf8mb4",
+    allowPublicKeyRetrieval: true
   });
 
   try {

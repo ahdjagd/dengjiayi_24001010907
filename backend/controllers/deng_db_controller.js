@@ -30,6 +30,7 @@ async function deng_test(deng_req, deng_res) {
       user: deng_user,
       password: deng_password,
       charset: "utf8mb4",
+      allowPublicKeyRetrieval: true,
       connectTimeout: 6000
     });
 

@@ -28,7 +28,7 @@ function deng_admin_open_sheet(deng_title, deng_body_html) {
     '<div class="deng_sheet deng_admin-modal">' +
     '<div class="deng_sheet__head"><div class="deng_sheet__title">' + deng_esc(deng_title) + "</div>" +
     '<button class="deng_sheet__close" type="button" data-close>' +
-    '<svg class="deng_icon" aria-hidden="true"><use href="/images/deng_icons.svg#i-close"></use></svg></button></div>' +
+    '<svg class="deng_icon" aria-hidden="true"><use href="images/deng_icons.svg#i-close"></use></svg></button></div>' +
     '<div class="deng_admin-modal__body">' + deng_body_html + "</div>" +
     '<div class="deng_form-error" data-error></div>' +
     '<button class="deng_btn deng_btn--red deng_btn--block" type="button" data-save>保存</button></div>';

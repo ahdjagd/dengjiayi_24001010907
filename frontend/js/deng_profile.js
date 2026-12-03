@@ -27,7 +27,7 @@
       '<div><div class="deng_profile-head__name">' + deng_esc(deng_user.nickname) + "</div>" +
       '<div class="deng_profile-head__sub">@' + deng_esc(deng_user.username) + " · " + deng_role_text + "</div></div>" +
       '<button class="deng_iconbtn" id="deng_edit_btn" type="button" aria-label="编辑资料" style="margin-left:auto;border-color:rgba(248,240,224,.28);background:rgba(248,240,224,.1);color:#f8f0e0;">' +
-      '<svg class="deng_icon" aria-hidden="true"><use href="/images/deng_icons.svg#i-edit"></use></svg></button>' +
+      '<svg class="deng_icon" aria-hidden="true"><use href="images/deng_icons.svg#i-edit"></use></svg></button>' +
       "</div>" +
       '<div class="deng_profile-stats">' +
       '<a href="deng_favorites.html"><div class="deng_profile-stats__num">' + deng_stats.favoriteCount + "</div>" +
@@ -71,13 +71,13 @@
     let deng_html = '<div class="deng_sheet-mask" id="deng_sheet_mask"><div class="deng_sheet">' +
       '<div class="deng_sheet__head"><div class="deng_sheet__title">编辑资料</div>' +
       '<button class="deng_sheet__close" type="button" id="deng_sheet_close">' +
-      '<svg class="deng_icon" aria-hidden="true"><use href="/images/deng_icons.svg#i-close"></use></svg></button></div>' +
+      '<svg class="deng_icon" aria-hidden="true"><use href="images/deng_icons.svg#i-close"></use></svg></button></div>' +
       '<div class="deng_field"><label class="deng_field__label" for="deng_edit_nickname">昵称</label>' +
       '<input class="deng_input" id="deng_edit_nickname" maxlength="20" value="' + deng_esc(deng_user.nickname) + '"></div>' +
       '<div class="deng_field"><label class="deng_field__label">选择头像</label><div class="deng_avatar-grid" id="deng_avatar_grid">';
 
     for (let deng_i = 1; deng_i <= 20; deng_i += 1) {
-      const deng_path = "/images/avatars/deng_avatar_" + String(deng_i).padStart(2, "0") + ".jpg";
+      const deng_path = "images/avatars/deng_avatar_" + String(deng_i).padStart(2, "0") + ".jpg";
       deng_html += '<img src="' + deng_path + '" alt="" data-avatar="' + deng_path + '"' +
         ' class="' + (deng_path === deng_avatar ? "is_active" : "") + '" onerror="deng_img_error(this)">';
     }

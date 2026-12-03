@@ -109,7 +109,7 @@
       '<div class="deng_rating-pick" id="deng_rating_pick">' +
       [1, 2, 3, 4, 5].map(function (deng_n) {
         return '<button type="button" class="' + (deng_n <= deng_rating ? "is_active" : "") + '" data-rating="' + deng_n + '">' +
-          '<svg class="deng_icon" aria-hidden="true"><use href="/images/deng_icons.svg#i-star"></use></svg></button>';
+          '<svg class="deng_icon" aria-hidden="true"><use href="images/deng_icons.svg#i-star"></use></svg></button>';
       }).join("") +
       "</div>" +
       '<textarea class="deng_input deng_textarea" id="deng_comment_text" maxlength="300" placeholder="写下你在展位上的阅读感受（5-300 字）"></textarea>' +

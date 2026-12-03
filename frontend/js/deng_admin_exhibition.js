@@ -76,7 +76,7 @@
       '<option value="ended"' + (deng.deng_status === "ended" ? " selected" : "") + ">已结束</option></select></div>" +
       '<div class="deng_field"><label class="deng_field__label">票价（元）</label><input class="deng_input" id="f_price" type="number" min="0" step="0.01" value="' + Number(deng.deng_ticket_price || 0) + '"></div>' +
       '<div class="deng_field deng_field--full"><label class="deng_field__label">主办方 *</label><input class="deng_input" id="f_organizer" value="' + deng_esc(deng.deng_organizer || "") + '"></div>' +
-      '<div class="deng_field deng_field--full"><label class="deng_field__label">封面路径</label><input class="deng_input" id="f_cover" value="' + deng_esc(deng.deng_cover || "/images/exhibitions/deng_exhibition_01.jpg") + '"></div>' +
+      '<div class="deng_field deng_field--full"><label class="deng_field__label">封面路径</label><input class="deng_input" id="f_cover" value="' + deng_esc(deng.deng_cover || "images/exhibitions/deng_exhibition_01.jpg") + '"></div>' +
       '<div class="deng_field deng_field--full"><label class="deng_field__label">简介 *</label><textarea class="deng_input deng_textarea" id="f_summary" maxlength="300">' + deng_esc(deng.deng_summary || "") + "</textarea></div>" +
       '<div class="deng_field deng_field--full"><label class="deng_field__label">展览详情 *</label><textarea class="deng_input deng_textarea" id="f_content" style="min-height:96px;">' + deng_esc(deng.deng_content || "") + "</textarea></div>" +
       "</div>"

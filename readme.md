@@ -41,6 +41,8 @@
 24001010907_邓嘉毅/
 ├─ AGENTS.md                 项目开发规则
 ├─ README.md                 项目说明
+├─ index.html                GitHub Pages 入口（跳转 frontend/index.html）
+├─ .nojekyll                 关闭 Jekyll，加快 Pages 发布
 ├─ 启动后台.bat              一键启动后台
 ├─ dengjiayi_prompt.md       开发指令记录（追加写入）
 ├─ backend/
@@ -71,6 +73,8 @@
 2. 首次使用新机器时执行 `node backend/deng_init_db.js` 重建数据库表与测试数据。
 3. 双击根目录 `启动后台.bat`，或在 `backend/` 下执行 `node app.js`。
 4. 浏览器访问 `http://localhost:9907/index.html`（建议使用移动端模拟器，375px 宽）。
+
+GitHub Pages 在线预览：`https://ahdjagd.github.io/dengjiayi_24001010907/`（根入口自动跳转到实际站点）。由于数据来自 Express + MySQL，在线预览需要本机同时运行 9907 后端（前端会自动请求 `http://localhost:9907/api`）。
 
 ## 演示账号
 

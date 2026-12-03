@@ -9,6 +9,16 @@
 
 ---
 
+## 2026-12-03 17:30 图片资源路径改为相对路径（适配 GitHub Pages 仓库子路径）
+
+站点部署在 GitHub Pages 的仓库子路径 `/dengjiayi_24001010907/` 下，若使用根绝对路径 `/images/...` 会被解析到域名根目录而 404。本次将全部接口返回的图片字段统一改为相对路径 `images/...`，前端页面、图标雪碧图、CSS/JS 引用同步调整。
+
+| 接口路径 | HTTP 方法 | 请求参数（含示例） | 响应格式（含 JSON 示例） | 修改时间 |
+| --- | --- | --- | --- | --- |
+| `/api/home`、`/api/exhibitions`、`/api/exhibitions/:id`、`/api/exhibits`、`/api/exhibits/:id`、`/api/search`、`/api/auth/*`、`/api/admin/*` | 全部 | 参数不变 | 图片字段由 `"/images/exhibitions/deng_exhibition_02.jpg"` 改为 `"images/exhibitions/deng_exhibition_02.jpg"`；头像由 `"/images/avatars/deng_avatar_02.jpg"` 改为 `"images/avatars/deng_avatar_02.jpg"`；书封由 `"/images/exhibits/deng_exhibit_01.jpg"` 改为 `"images/exhibits/deng_exhibit_01.jpg"`。前端页面基址为 `frontend/`，相对路径解析为 `frontend/images/...`；后端默认头像/默认封面的校验也改为匹配 `images/...`。 | 2026-12-03 17:30 |
+
+---
+
 ## 2026-12-03 10:50 P2 认证与展览展品读取接口（图书展览平台）
 
 统一响应 `{ "code": 0, "msg": "提示信息", "data": {} }`；需要登录的接口在请求头携带 `Authorization: Bearer <token>`；未登录返回 HTTP 401 + `code=401`，无权限返回 HTTP 403 + `code=403`。

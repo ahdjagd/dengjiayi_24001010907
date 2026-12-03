@@ -24,7 +24,7 @@
       '<div class="deng_row__meta">浏览于 ' + deng_fmt_date(deng_item.deng_viewed_at) + "</div>" +
       "</a>" +
       '<button class="deng_row__action" type="button" data-remove="' + deng_item.deng_exhibit_id + '" aria-label="删除足迹">' +
-      '<svg class="deng_icon" aria-hidden="true"><use href="/images/deng_icons.svg#i-close"></use></svg></button>' +
+      '<svg class="deng_icon" aria-hidden="true"><use href="images/deng_icons.svg#i-close"></use></svg></button>' +
       "</div>"
     );
   }

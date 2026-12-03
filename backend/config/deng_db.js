@@ -16,6 +16,7 @@ const deng_db_config = {
   password: process.env.DB_PASSWORD || "",
   database: process.env.DB_NAME || "deng_library",
   charset: "utf8mb4",
+  allowPublicKeyRetrieval: true,
   dateStrings: true,
   waitForConnections: true,
   connectionLimit: 10,
