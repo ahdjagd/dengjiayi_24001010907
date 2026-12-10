@@ -624,3 +624,10 @@
 .deng_stars .is_off {
   color: rgba(36, 31, 26, 0.16);
 }
+
+/* 宽屏：轮播高度自适应 */
+@media (min-width: 768px) {
+  .deng_slide {
+    height: clamp(320px, 30vw, 520px);
+  }
+}

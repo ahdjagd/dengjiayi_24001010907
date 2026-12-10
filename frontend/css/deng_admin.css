@@ -396,3 +396,12 @@
 .deng_guard .deng_btn {
   margin-top: 18px;
 }
+
+/* 宽屏：后台内容居中，避免表格与图表过度拉伸 */
+@media (min-width: 768px) {
+  .deng_admin-main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 24px 48px;
+  }
+}

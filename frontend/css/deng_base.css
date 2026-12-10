@@ -92,6 +92,20 @@ p {
   padding-bottom: 92px;
 }
 
+/* 宽屏：页面铺满浏览器窗口 */
+@media (min-width: 768px) {
+  :root {
+    --deng_app_width: 100%;
+  }
+
+  .deng_app {
+    padding-left: clamp(0px, 2vw, 48px);
+    padding-right: clamp(0px, 2vw, 48px);
+    padding-bottom: 108px;
+    box-shadow: none;
+  }
+}
+
 .deng_canvas {
   position: absolute;
   inset: 0;
@@ -483,4 +497,11 @@ p {
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+/* 宽屏：底部导航居中，避免铺满整条 */
+@media (min-width: 768px) {
+  .deng_tabbar {
+    max-width: 760px;
+  }
 }
