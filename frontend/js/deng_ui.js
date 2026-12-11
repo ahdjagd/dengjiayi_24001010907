@@ -4,9 +4,56 @@
 */
 /* deng_ui.js —— 图标、Toast、Tab 栏、转义、日期与图片兜底 */
 
+/* 本地 SVG 雪碧图：读取后内联到当前文档（浏览器不支持跨文档 <use> 引用） */
+(function () {
+  var deng_xhr = new XMLHttpRequest();
+  try {
+    deng_xhr.open("GET", "images/deng_icons.svg", false);
+    deng_xhr.send(null);
+  } catch (deng_err) {
+    console.error("图标雪碧图读取失败", deng_err);
+    return;
+  }
+  if (!deng_xhr.responseText) return;
+  var deng_box = document.createElement("div");
+  deng_box.id = "deng_icons_sprite";
+  deng_box.setAttribute("aria-hidden", "true");
+  deng_box.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
+  deng_box.innerHTML = deng_xhr.responseText;
+  document.body.insertBefore(deng_box, document.body.firstChild);
+})();
+
+/* 把旧的外链图标引用改写为文档内引用 */
+function deng_fix_icon_refs(deng_root) {
+  var deng_nodes = (deng_root || document).querySelectorAll('use[href^="images/deng_icons.svg#"]');
+  for (var deng_i = 0; deng_i < deng_nodes.length; deng_i += 1) {
+    var deng_href = deng_nodes[deng_i].getAttribute("href");
+    deng_nodes[deng_i].setAttribute("href", "#" + deng_href.split("#")[1]);
+  }
+}
+
+deng_fix_icon_refs(document);
+
+new MutationObserver(function (deng_mutations) {
+  for (var deng_m = 0; deng_m < deng_mutations.length; deng_m += 1) {
+    var deng_added = deng_mutations[deng_m].addedNodes;
+    for (var deng_n = 0; deng_n < deng_added.length; deng_n += 1) {
+      if (deng_added[deng_n].nodeType !== 1) continue;
+      if (deng_added[deng_n].tagName === "use") {
+        var deng_use = deng_added[deng_n];
+        var deng_h = deng_use.getAttribute("href") || "";
+        if (deng_h.indexOf("images/deng_icons.svg#") === 0) {
+          deng_use.setAttribute("href", "#" + deng_h.split("#")[1]);
+        }
+      }
+      deng_fix_icon_refs(deng_added[deng_n]);
+    }
+  }
+}).observe(document.body, { childList: true, subtree: true });
+
 /* 本地 SVG 雪碧图图标 */
 function deng_icon(deng_name, deng_extra) {
-  return '<svg class="deng_icon ' + (deng_extra || "") + '" aria-hidden="true"><use href="images/deng_icons.svg#i-' + deng_name + '"></use></svg>';
+  return '<svg class="deng_icon ' + (deng_extra || "") + '" aria-hidden="true"><use href="#i-' + deng_name + '"></use></svg>';
 }
 
 /* HTML 转义 */
@@ -77,7 +124,7 @@ function deng_price_text(deng_price) {
 function deng_stars(deng_rating) {
   let deng_html = '<span class="deng_stars">';
   for (let deng_i = 1; deng_i <= 5; deng_i += 1) {
-    deng_html += '<svg class="deng_icon' + (deng_i > deng_rating ? " is_off" : "") + '" aria-hidden="true"><use href="images/deng_icons.svg#i-star"></use></svg>';
+    deng_html += '<svg class="deng_icon' + (deng_i > deng_rating ? " is_off" : "") + '" aria-hidden="true"><use href="#i-star"></use></svg>';
   }
   return deng_html + "</span>";
 }
