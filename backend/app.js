@@ -15,8 +15,12 @@ const deng_api_routes = require("./routes/deng_api_routes");
 const deng_app = express();
 const DENG_PORT = 9907;
 
-/* 跨域与请求体解析 */
-deng_app.use(cors());
+/* 跨域与请求体解析（含 Private Network Access，允许线上页面访问本机接口） */
+deng_app.use(function (deng_req, deng_res, deng_next) {
+  deng_res.setHeader("Access-Control-Allow-Private-Network", "true");
+  deng_next();
+});
+deng_app.use(cors({ origin: true }));
 deng_app.use(express.json());
 deng_app.use(express.urlencoded({ extended: true }));
 
